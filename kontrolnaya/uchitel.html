@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Контрольная: учитель</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: презентация для класса: один слайд, крупно, ничего лишнего
+   IDEA: листок в клетку с красными полями, показанный на проекторе
+   PICTURE: слайд 16:9 с условием и большим круговым таймером на 3 минуты
+   COLOUR and TYPE: бумага #fbfbf6, клетка #dde8f4, чернила #1c3faa, поля #d33a3f, ответы зелёным; Golos Text + Caveat
+   LAYOUT: слайд по центру тёмного экрана; управление снизу появляется только при движении мыши */
+:root{color-scheme:light;--room:#0e141b;--paper:#fbfbf6;--grid:#dde8f4;--ink:#151a23;--muted:#5b6574;--blue:#1c3faa;
+--red:#d33a3f;--line:#c9d3df;--ok:#1d7a46;
+--t-num:6.4cqw;--t-body:3cqw;--t-ask:3cqw;--t-small:1.6cqw;--t-ans:3.6cqw;--t-exp:2.05cqw;--t-big:12cqw;--t-title:6cqw;--pad:6cqw;--ml:4.2cqw}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--room);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;overflow:hidden}
+.view{position:fixed;inset:0;display:grid;place-items:center}
+.stage{position:relative;width:min(100vw,calc(100dvh * 16 / 9));aspect-ratio:16/9;container-type:size;overflow:hidden;
+background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:2.1cqw 2.1cqw}
+.stage::before{content:"";position:absolute;top:0;bottom:0;left:var(--ml);width:2px;background:var(--red);opacity:.7}
+.prog{position:absolute;left:0;top:0;height:.5cqw;min-height:3px;background:var(--blue);transition:width .3s}
+.slide{position:absolute;inset:0;padding:var(--pad) var(--pad) var(--pad) calc(var(--ml) + 4cqw);display:flex;flex-direction:column;justify-content:center}
+.num{font-family:Caveat,cursive;color:var(--red);font-size:var(--t-num);line-height:1;margin:0 0 2cqw}
+.cond,.ask{font-size:var(--t-body);line-height:1.3;margin:0 0 .6em;text-wrap:pretty;max-width:66cqw}
+.ask{font-weight:600;margin:0}
+.ask em{font-style:normal;color:var(--blue)}
+.tfig{position:absolute;right:3.5cqw;top:31cqw;width:21cqw}.tfig svg{width:100%;height:auto;color:var(--ink)}
+/* таймер */
+.timer{position:absolute;right:4.5cqw;top:5cqw;width:17cqw;display:grid;justify-items:center;gap:1cqw}
+.ring{position:relative;width:17cqw;aspect-ratio:1}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring .bg{stroke:var(--line)}.ring .fg{stroke:var(--blue);transition:stroke .3s}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:4.1cqw;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.timer.warn .fg{stroke:var(--red)}.timer.warn b{color:var(--red)}
+.timer.done b{font-size:2.2cqw;text-align:center;line-height:1.1;color:var(--red)}
+.tctl{display:flex;gap:.8cqw}
+.tbtn{width:max(44px,4.2cqw);height:max(44px,4.2cqw);border-radius:50%;border:2px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer;display:grid;place-items:center;padding:0}
+.tbtn svg{width:45%;height:45%}
+@media(prefers-reduced-motion:no-preference){.timer.done .ring{animation:pulse 1s ease 3}@keyframes pulse{50%{transform:scale(1.06)}}}
+/* титул, сдача, ответы */
+.title h1{font-size:var(--t-title);line-height:1.05;margin:0 0 1.5cqw;font-weight:800;text-wrap:balance}
+.title .hand{font-family:Caveat,cursive;color:var(--blue);font-size:4.2cqw;margin:0 0 3cqw;line-height:1}
+.title .meta{font-size:var(--t-small);color:var(--muted);margin:0}
+.title .meta kbd{font:600 1em "Golos Text",sans-serif;border:1.5px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:.05em .45em;background:#fff;color:var(--ink)}
+.stop{align-items:center;text-align:center}
+.stop h1{font-family:Caveat,cursive;color:var(--red);font-size:var(--t-big);line-height:.95;margin:0 0 2.5cqw;font-weight:700}
+.stop p{font-size:2.6cqw;line-height:1.35;margin:0 0 .4em;max-width:62cqw;text-wrap:balance}
+.stop .sm{font-size:var(--t-small);color:var(--muted)}
+.ans .num{color:var(--ok)}
+.ans .q{font-size:var(--t-small);color:var(--muted);margin:0 0 1.4cqw;max-width:80cqw}
+.ans .a{font-size:var(--t-ans);line-height:1.2;font-weight:800;margin:0 0 2cqw;text-wrap:balance;max-width:80cqw}
+.ans .e{font-size:var(--t-exp);line-height:1.45;margin:0;max-width:80cqw;border-left:4px solid var(--ok);padding-left:1.6cqw;text-wrap:pretty}
+/* управление */
+.ctl{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:8px;border-radius:40px;
+background:rgba(14,20,27,.82);backdrop-filter:blur(6px);color:#e8edf3;transition:opacity .35s,transform .35s;z-index:3}
+.ctl.hide{opacity:0;transform:translate(-50%,10px);pointer-events:none}
+.cb{width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;display:grid;place-items:center}
+.cb:hover{background:rgba(255,255,255,.2)}.cb:disabled{opacity:.3;cursor:default}
+.cb svg{width:22px;height:22px}
+.cnt{font-variant-numeric:tabular-nums;font-size:15px;min-width:64px;text-align:center}
+button:focus-visible{outline:3px solid #8fb0ff;outline-offset:2px}
+.dlg{position:fixed;inset:0;display:none;place-items:center;background:rgba(8,14,22,.6);padding:16px;z-index:5}
+.dlg.show{display:grid}
+.box{background:var(--paper);border-radius:12px;padding:22px;width:min(360px,100%);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.box h2{margin:0 0 10px;font-size:22px}
+.box label{display:block;font-weight:600;margin-bottom:6px}
+.box input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:10px 12px}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.btn{font:600 16px "Golos Text",sans-serif;min-height:44px;padding:10px 18px;border-radius:10px;border:1.5px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--blue)}
+.err{color:var(--red);font-size:14px;min-height:20px;margin:6px 0 0}
+/* узкий экран (телефон вертикально): слайд на весь экран, обычные размеры */
+@media(max-width:700px) and (orientation:portrait){
+ body{overflow:auto}
+ .view{position:static;display:block}
+ .stage{width:100%;aspect-ratio:auto;min-height:100dvh;container-type:normal;background-size:22px 22px;
+  --t-num:44px;--t-body:21px;--t-small:15px;--t-ans:26px;--t-exp:17px;--t-big:72px;--t-title:36px;--pad:28px;--ml:18px}
+ .slide{position:relative;min-height:100dvh;padding:84px 18px 110px 40px;justify-content:flex-start}
+ .timer{position:static;order:-1;width:auto;grid-template-columns:auto auto;justify-content:start;align-items:center;gap:14px;margin-bottom:22px}
+ .ring{width:96px}.ring b{font-size:24px}.timer.done b{font-size:13px}
+ .cond,.ask{max-width:none}
+ .tfig{position:static;width:min(300px,90%);margin-top:18px}
+ .title .hand{font-size:28px;margin-bottom:18px}.stop p{font-size:20px}
+ .ans .e{padding-left:12px}
+}
+/* --- контрольная: титул с QR, счётчик ответов, панель результатов, итоги --- */
+.join{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3cqw;align-items:center;margin-top:1cqw}
+.qr{width:19cqw;height:19cqw;background:#fff;padding:1cqw;border-radius:1cqw;box-shadow:0 0 0 2px var(--line)}
+.qr canvas,.qr img{width:100%!important;height:100%!important;display:block}
+.qr .noqr{font-size:1.4cqw;color:var(--muted)}
+.join .url{font-size:2cqw;color:var(--muted);margin:0 0 .6cqw;word-break:break-all}
+.join .code{font-size:5.2cqw;font-weight:800;letter-spacing:.12em;margin:0 0 .6cqw;color:var(--blue);line-height:1}
+.join .live{font-size:var(--t-small);margin:0}
+.dot{display:inline-block;width:1cqw;height:1cqw;min-width:9px;min-height:9px;border-radius:50%;background:var(--muted);margin-right:.6cqw;vertical-align:middle}
+.dot.on{background:#25b863}.dot.off{background:var(--red)}
+.newc{background:none;border:0;color:var(--muted);font:inherit;font-size:1.4cqw;text-decoration:underline;cursor:pointer;padding:0;margin-top:1cqw;min-height:32px}
+.badge{position:absolute;right:4.5cqw;bottom:3cqw;display:grid;justify-items:center;gap:.8cqw;width:17cqw}
+.badge b{font-size:1.7cqw;font-weight:600;color:var(--muted);text-align:center}
+.badge b span{font-size:3cqw;color:var(--ink);font-weight:800;display:block;line-height:1.1}
+.rbtn{font:700 max(14px,1.5cqw) "Golos Text",sans-serif;min-height:max(44px,4cqw);padding:.6cqw 1.6cqw;border-radius:2cqw;border:2px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer;white-space:nowrap}
+.rbtn.solid{background:var(--blue);color:#fff}
+.panel{position:absolute;inset:0;background:var(--paper);z-index:4;display:none;flex-direction:column;padding:3.5cqw 4cqw 3cqw calc(var(--ml) + 3cqw)}
+.panel.show{display:flex}
+.ph{display:flex;align-items:center;gap:1.6cqw;flex-wrap:wrap;margin-bottom:1.4cqw}
+.ph h2{font-size:3cqw;margin:0;font-weight:800;line-height:1.1}
+.ph .cnt2{font-size:var(--t-small);color:var(--muted)}
+.ph .sp{flex:1}
+.right{display:none;border-left:4px solid var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--paper));padding:1cqw 1.6cqw;margin:0 0 1.4cqw;font-size:var(--t-small);border-radius:0 1cqw 1cqw 0}
+.right.show{display:block}.right b{color:var(--ok)}
+.list{overflow:auto;flex:1;min-height:0;border-top:2px solid var(--line)}
+.r{display:grid;grid-template-columns:20cqw minmax(0,1fr) auto;gap:1.6cqw;align-items:start;padding:1cqw .4cqw;border-bottom:1px solid var(--line);font-size:var(--t-small)}
+.r .nm{font-weight:700}
+.r .tx{white-space:pre-wrap;overflow-wrap:anywhere}
+.r.good{background:color-mix(in srgb,#25b863 12%,transparent)}
+.r .mark{font-weight:700;color:#1d8f4d;white-space:nowrap}
+.pts{display:flex;gap:.6cqw}
+.pt{min-width:max(40px,3.6cqw);min-height:max(40px,3.6cqw);border-radius:50%;border:2px solid var(--line);background:#fff;color:var(--ink);font:700 max(15px,1.6cqw) "Golos Text",sans-serif;cursor:pointer}
+.pt[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.empty{color:var(--muted);font-size:var(--t-small);padding:2cqw 0}
+.fin h1{font-size:4.4cqw;margin:0 0 1.4cqw;font-weight:800}
+.tbl{width:100%;border-collapse:collapse;font-size:var(--t-small)}
+.tbl th,.tbl td{padding:.7cqw 1cqw;border-bottom:1px solid var(--line);text-align:left}
+.tbl th{color:var(--muted);font-weight:600}
+.tbl td.n,.tbl th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl td.tot{font-weight:800;color:var(--blue)}
+.finwrap{overflow:auto;flex:1;min-height:0;max-height:36cqw}
+.slide.fin{justify-content:flex-start;padding-top:4cqw}
+@media(max-width:700px) and (orientation:portrait){
+ .join{grid-template-columns:1fr}.qr{width:160px;height:160px}.join .url{font-size:14px}.join .code{font-size:40px}.newc{font-size:14px}
+ .badge{position:static;width:auto;justify-items:start;margin-top:18px}.badge b{font-size:14px}.badge b span{font-size:24px}
+ .panel{position:fixed;padding:20px 16px 90px 30px}.ph h2{font-size:22px}.r{grid-template-columns:1fr;gap:6px;font-size:15px}
+ .fin h1{font-size:30px}.finwrap{max-height:none}.tbl{font-size:14px}
+}
+</style>
+</head>
+<body>
+<div class="view"><div class="stage" id="stage"><div class="prog" id="prog"></div><div id="slide"></div>
+ <div class="panel" id="panel" role="dialog" aria-label="Ответы класса">
+  <div class="ph"><h2 id="pTitle"></h2><span class="cnt2" id="pCnt"></span><span class="sp"></span>
+   <button class="rbtn" id="pRight">Правильный ответ</button><button class="rbtn solid" id="pClose">Закрыть</button></div>
+  <div class="right" id="pRightBox"></div>
+  <div class="list" id="pList"></div>
+ </div>
+</div></div>
+<div class="ctl" id="ctl">
+  <button class="cb" id="prev" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span class="cnt" id="cnt">1 / 17</span>
+  <button class="cb" id="next" aria-label="Вперёд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button class="cb" id="fs" aria-label="Во весь экран"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+  <form class="box" id="pinForm">
+    <h2 id="dlgT">Только для учителя</h2>
+    <label for="pin">Код учителя</label>
+    <input id="pin" inputmode="numeric" autocomplete="off">
+    <p class="err" id="pinErr"></p>
+    <div class="row"><button class="btn" type="submit">Открыть</button><button class="btn ghost" type="button" id="cancel">Отмена</button></div>
+  </form>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const TASKS=[{"kind": "q", "label": "Вопрос 1", "topic": "Механика", "text": "В ванну с водой в одном случае помещают полено из сосны (плотность сосны 400 кг/м³), а во втором случае полено из дуба такой же массы (плотность дуба 700 кг/м³). Сравните уровень воды в ванне в первом и втором случае. Ответ поясните. В обоих случаях вода из ванны не переливалась через край."}, {"kind": "q", "label": "Вопрос 2", "topic": "Механика", "text": "Два ученика одновременно измеряли атмосферное давление с помощью барометра: один, находясь в школьном дворе под открытым небом, другой — в кабинете физики на пятом этаже. Одинаковыми ли будут показания барометра? Если нет, то какой барометр покажет большее значение атмосферного давления? Ответ поясните."}, {"kind": "q", "label": "Вопрос 3", "topic": "Тепловые явления", "text": "В жаркий день туристы налили холодную воду из колодца в две одинаковые стеклянные бутылки. Одну из них завернули в сухое полотенце, а другую — в мокрое полотенце. Вода в какой бутылке нагреется быстрее? Ответ поясните."}, {"kind": "p", "label": "Задача 1", "topic": "Динамика", "text": "Деревянный брусок тянут по деревянной доске, расположенной горизонтально, с помощью пружины жёсткостью 200 Н/м. Коэффициент трения 0,3. Найдите массу бруска, если удлинение пружины 0,03 м, а брусок движется с ускорением 1 м/с²."}, {"kind": "p", "label": "Задача 2", "topic": "Динамика", "text": "Груз массой 0,2 кг подвешен на пружине жёсткостью 50 Н/м к потолку лифта. Лифт равноускоренно поднимается вверх на расстояние 8 м в течение 2 с. Каково удлинение пружины при установившемся движении груза?"}, {"kind": "p", "label": "Задача 3", "topic": "Динамика", "fig": "rod", "text": "Однородный стержень массой 4 кг (см. рисунок) подвешен на двух одинаковых невесомых вертикальных пружинах. Стержень неподвижен. Какова жёсткость каждой пружины, если удлинение каждой пружины равно 2,5 см?"}, {"kind": "p", "label": "Задача 4", "topic": "Динамика", "text": "Поезд массой 2000 т, движущийся со скоростью 72 км/ч, начал торможение. За 1 минуту поезд проехал 1020 м. Чему равна сила трения, действующая на поезд?"}];
+const ROD=`<svg viewBox="0 0 300 190" fill="none" stroke="currentColor" stroke-width="2.2" aria-label="Рисунок: стержень подвешен к потолку на двух одинаковых вертикальных пружинах">
+ <path d="M20 14H280"/>${Array.from({length:17},(_,i)=>`<path d="M${30+i*15} 14l-10 -11" stroke-width="1.5"/>`).join("")}
+ ${[90,210].map(x=>`<path d="M${x} 14v12${Array.from({length:7},(_,i)=>`c-22 0 -22 16 0 16`).join("")}v16" stroke-width="2"/>`).join("")}
+ <rect x="40" y="158" width="220" height="12" fill="currentColor" fill-opacity=".45"/></svg>`;
+const ANS=JSON.parse(decodeURIComponent(escape(atob("W3siYSI6ICLQo9GA0L7QstC10L3RjCDQstC+0LTRiyDQvtC00LjQvdCw0LrQvtCy0YvQuS4iLCAiZSI6ICLQn9C70L7RgtC90L7RgdGC0Lgg0YHQvtGB0L3RiyDQuCDQtNGD0LHQsCDQvNC10L3RjNGI0LUg0L/Qu9C+0YLQvdC+0YHRgtC4INCy0L7QtNGLLCDQv9C+0Y3RgtC+0LzRgyDQvtCx0LAg0L/QvtC70LXQvdCwINC/0LvQsNCy0LDRjtGCLiDQoyDQv9C70LDQstCw0Y7RidC10LPQviDRgtC10LvQsCDRgdC40LvQsCDQkNGA0YXQuNC80LXQtNCwINGA0LDQstC90LAg0YHQuNC70LUg0YLRj9C20LXRgdGC0LguINCc0LDRgdGB0Ysg0L7QtNC40L3QsNC60L7QstGL0LUsINC30L3QsNGH0LjRgiwg0L7QtNC40L3QsNC60L7QstGLINC4INCy0YvRgtCw0LvQutC40LLQsNGO0YnQuNC1INGB0LjQu9GLLCDQsCDQt9C90LDRh9C40YIsINC4INC+0LHRitGR0LzRiyDQstGL0YLQtdGB0L3QtdC90L3QvtC5INCy0L7QtNGLLiJ9LCB7ImEiOiAi0KDQsNC30L3Ri9C80LguINCR0L7Qu9GM0YjQtSDQv9C+0LrQsNC20LXRgiDQsdCw0YDQvtC80LXRgtGAINCyINGI0LrQvtC70YzQvdC+0Lwg0LTQstC+0YDQtS4iLCAiZSI6ICLQkNGC0LzQvtGB0YTQtdGA0L3QvtC1INC00LDQstC70LXQvdC40LUg0YPQvNC10L3RjNGI0LDQtdGC0YHRjyDRgSDQstGL0YHQvtGC0L7QuS4g0J/Rj9GC0YvQuSDRjdGC0LDQtiDQstGL0YjQtSDQtNCy0L7RgNCwLCDQv9C+0Y3RgtC+0LzRgyDQtNCw0LLQu9C10L3QuNC1INGC0LDQvCDQvNC10L3RjNGI0LUuIn0sIHsiYSI6ICLQkiDQsdGD0YLRi9C70LrQtSwg0LfQsNCy0ZHRgNC90YPRgtC+0Lkg0LIg0YHRg9GF0L7QtSDQv9C+0LvQvtGC0LXQvdGG0LUuIiwgImUiOiAi0JLQvtC00LAg0LjQtyDQvNC+0LrRgNC+0LPQviDQv9C+0LvQvtGC0LXQvdGG0LAg0LjRgdC/0LDRgNGP0LXRgtGB0Y8sINCwINC40YHQv9Cw0YDQtdC90LjQtSDQvtGC0LHQuNGA0LDQtdGCINGC0LXQv9C70L7RgtGDINGDINC/0L7Qu9C+0YLQtdC90YbQsCDQuCDQsdGD0YLRi9C70LrQuC4g0J/QvtGN0YLQvtC80YMg0LHRg9GC0YvQu9C60LAg0LIg0LzQvtC60YDQvtC8INC/0L7Qu9C+0YLQtdC90YbQtSDQvtGF0LvQsNC20LTQsNC10YLRgdGPINC4INC90LDQs9GA0LXQstCw0LXRgtGB0Y8g0LzQtdC00LvQtdC90L3QtdC1LiJ9LCB7ImEiOiAibSA9IDEsNSDQutCzIiwgImUiOiAiSUkg0LfQsNC60L7QvSDQndGM0Y7RgtC+0L3QsCAo0L7RgdGMIHgg0L/QviDQtNCy0LjQttC10L3QuNGOKTogRjxzdWI+0YPQv9GAPC9zdWI+IOKIkiBGPHN1Yj7RgtGAPC9zdWI+ID0gbWEsINGC0L4g0LXRgdGC0Ywga86UbCDiiJIgzrxtZyA9IG1hLjxicj5tID0ga86UbCAvIChhICsgzrxnKSA9IDIwMMK3MCwwMyAvICgxICsgMCwzwrcxMCkgPSA2IC8gNCA9IDEsNSDQutCzLiIsICJudW1zIjogWzEuNV19LCB7ImEiOiAizpRsID0gMCwwNTYg0LwgPSA1LDYg0YHQvCIsICJlIjogItCb0LjRhNGCINGA0LDQt9Cz0L7QvdGP0LXRgtGB0Y8g0LjQtyDQv9C+0LrQvtGPOiBTID0gYXTCsi8yLCDQvtGC0YHRjtC00LAgYSA9IDJTL3TCsiA9IDLCtzggLyAywrIgPSA0INC8L9GBwrIuPGJyPklJINC30LDQutC+0L0g0J3RjNGO0YLQvtC90LAgKNC+0YHRjCB5INCy0LLQtdGA0YUpOiBrzpRsIOKIkiBtZyA9IG1hIOKHkiDOlGwgPSBtKGcgKyBhKS9rID0gMCwywrcoMTAgKyA0KSAvIDUwID0gMCwwNTYg0LwuIiwgIm51bXMiOiBbMC4wNTYsIDUuNiwgNTZdfSwgeyJhIjogImsgPSA4MDAg0J0v0LwiLCAiZSI6ICLQodGC0LXRgNC20LXQvdGMINC90LXQv9C+0LTQstC40LbQtdC9LCDQv9GA0YPQttC40L3RiyDRgNCw0YHRgtGP0L3Rg9GC0Ysg0L7QtNC40L3QsNC60L7QstC+OiAya86UbCA9IG1nLjxicj5rID0gbWcgLyAoMs6UbCkgPSA0wrcxMCAvICgywrcwLDAyNSkgPSA4MDAg0J0v0LwuIiwgIm51bXMiOiBbODAwXX0sIHsiYSI6ICJGPHN1Yj7RgtGAPC9zdWI+ID0gMjAwINC60J0iLCAiZSI6ICJ24oKAID0gNzIg0LrQvC/RhyA9IDIwINC8L9GBLCB0ID0gNjAg0YEsIG0gPSAywrcxMOKBtiDQutCzLjxicj5TID0gduKCgHQg4oiSIGF0wrIvMiDih5IgYSA9IDIoduKCgHQg4oiSIFMpL3TCsiA9IDLCtygxMjAwIOKIkiAxMDIwKSAvIDM2MDAgPSAwLDEg0Lwv0YHCsi48YnI+SUkg0LfQsNC60L7QvSDQndGM0Y7RgtC+0L3QsDogRjxzdWI+0YLRgDwvc3ViPiA9IG1hID0gMsK3MTDigbbCtzAsMSA9IDLCtzEw4oG1INCdID0gMjAwINC60J0uIiwgIm51bXMiOiBbMjAwLCAyMDAwMDBdfV0="))));
+const PIN="1919";
+const LIMIT=300000;
+const N=TASKS.length, T0=1, STOP=N+1, A0=N+2, FIN=2*N+2, TOTAL=2*N+3;
+const NQ=TASKS.filter(t=>t.kind==="q").length;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const newCode=()=>{const a="abcdefghjkmnpqrstuvwxyz23456789";let s="";const r=new Uint32Array(6);crypto.getRandomValues(r);r.forEach(x=>s+=a[x%a.length]);return s};
+let code=ls.get("kr-teacher-code",null);if(!code){code=newCode();ls.set("kr-teacher-code",code)}
+let cur=0,open=false,pending=null,actx=null,panelOpen=false,showRight=false;
+try{open=sessionStorage.getItem("kr-open")==="1"}catch(e){}
+let scores=ls.get("kr-score-"+code,{});
+const students={};   // sid -> {name, ans:{t:{a,ts}}, ts}
+const seen=new Set();
+let conn="wait";
+const timers=TASKS.map(()=>({rem:LIMIT,run:false,last:0,seen:false,done:false}));
+const isTask=i=>i>=T0&&i<T0+N, isAns=i=>i>=A0&&i<FIN, needPin=i=>i>=A0;
+const taskOf=i=>isTask(i)?i-T0:isAns(i)?i-A0:-1;
+const R=46,C=2*Math.PI*R;
+const ICON={play:'<path d="M8 5l11 7-11 7z" fill="currentColor" stroke="none"/>',pause:'<path d="M8 5v14M16 5v14"/>',reset:'<path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/>'};
+const svg=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg>`;
+const fmt=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+const studentURL=()=>new URL("./?k="+code,location.href).href;
+
+/* ---------- приём ответов через ntfy.sh ---------- */
+const nums=s=>(String(s).replace(/(\d)\s+(?=\d)/g,"$1").replace(/,/g,".").match(/-?\d+(?:\.\d+)?(?:e-?\d+)?/gi)||[]).map(Number);
+const isRight=(k,a)=>{const want=ANS[k].nums;if(!want)return false;return nums(a).some(x=>want.some(w=>Math.abs(x-w)<=Math.abs(w)*0.02+1e-9))};
+const onMsg=raw=>{
+ let m;try{m=JSON.parse(raw)}catch(e){return}
+ if(!m||m.event!=="message"||seen.has(m.id))return;seen.add(m.id);
+ let d;try{d=JSON.parse(m.message)}catch(e){return}
+ if(!d||typeof d.s!=="string"||typeof d.n!=="string")return;
+ const st=students[d.s]||(students[d.s]={name:"",ans:{},ts:0});
+ st.name=d.n.slice(0,40);st.ts=Math.max(st.ts,d.ts||0);
+ if(Number.isInteger(d.t)&&d.t>=0&&d.t<N&&typeof d.a==="string"){const prev=st.ans[d.t];if(!prev||(d.ts||0)>=prev.ts)st.ans[d.t]={a:d.a.slice(0,1500),ts:d.ts||0}}
+ refresh();
+};
+let es=null,poll=null;
+const connect=()=>{
+ if(es)es.close();clearInterval(poll);
+ try{
+  es=new EventSource("https://ntfy.sh/fz26kr-"+code+"/sse?since=all");
+  es.onopen=()=>{conn="on";refresh()};
+  es.onmessage=e=>onMsg(e.data);
+  es.onerror=()=>{if(conn!=="poll")conn="re";refresh()};
+ }catch(e){conn="off"}
+ // запасной вариант: раз в 15 секунд забираем всё, что накопилось
+ poll=setInterval(async()=>{if(conn==="on")return;if(conn==="re")conn="off";try{const r=await fetch("https://ntfy.sh/fz26kr-"+code+"/json?poll=1&since=all");const t=await r.text();t.split("\n").filter(Boolean).forEach(onMsg);conn="poll";refresh()}catch(e){}},15000);
+};
+const list=()=>Object.entries(students).filter(([id,s])=>s.name).sort((a,b)=>a[1].name.localeCompare(b[1].name,"ru"));
+const answered=k=>list().filter(([id,s])=>s.ans[k]).length;
+
+/* ---------- слайды ---------- */
+const html=i=>{
+ if(i===0)return `<div class="slide title"><h1>Контрольная работа</h1>
+   <p class="hand">3 вопроса и 4 задачи · 5 минут на каждое</p>
+   <div class="join"><div class="qr" id="qr"></div><div>
+    <p class="url" id="url"></p><p class="code">${code}</p>
+    <p class="live"><span class="dot" id="dot"></span><span id="liveTx"></span></p>
+    <button class="newc" id="newc">Новый класс (новый код)</button></div></div></div>`;
+ if(isTask(i)){const k=i-T0,t=TASKS[k];
+  return `<div class="slide"><p class="num">${t.label}</p><p class="cond">${t.text}</p>${t.fig?`<div class="tfig">${ROD}</div>`:""}
+   <div class="timer" id="tm"><div class="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="${R}" fill="none" stroke-width="7"/><circle class="fg" id="arc" cx="50" cy="50" r="${R}" fill="none" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}"/></svg><b id="tt"></b></div>
+   <div class="tctl"><button class="tbtn" id="tp" aria-label="Пауза"></button><button class="tbtn" id="tr" aria-label="Сначала">${svg("reset")}</button></div></div>
+   <div class="badge"><b>Ответили<span id="bc">0</span></b><button class="rbtn" id="openP">Ответы класса</button></div></div>`}
+ if(i===STOP)return `<div class="slide stop"><h1>Сдавайте работы</h1><p>Проверьте, что все ответы отправлены.</p><p class="sm">Дальше смотрим ответы вместе.</p></div>`;
+ if(i===FIN)return `<div class="slide fin"><h1>Итоги</h1><div class="finwrap" id="finT"></div><div class="row" style="margin-top:1.4cqw"><button class="rbtn solid" id="copyT">Скопировать таблицу</button><span class="cnt2" id="copyS" style="font-size:var(--t-small);color:var(--muted)"></span></div></div>`;
+ const k=i-A0,t=TASKS[k],a=ANS[k];
+ return `<div class="slide ans"><p class="num">Ответ: ${t.label.toLowerCase()}</p><p class="a">${a.a}</p><p class="e">${a.e}</p>
+  <div class="badge"><button class="rbtn" id="openP">Ответы класса</button></div></div>`;
+};
+const drawTitle=()=>{
+ const u=$("#url");if(!u)return;u.textContent=studentURL().replace(/^https?:\/\//,"");
+ const q=$("#qr");if(q&&!q.dataset.done){q.dataset.done="1";if(window.QRCode){try{new QRCode(q,{text:studentURL(),width:512,height:512,correctLevel:QRCode.CorrectLevel.M})}catch(e){q.innerHTML='<span class="noqr">QR не загрузился — дайте ссылку</span>'}}else q.innerHTML='<span class="noqr">QR не загрузился — дайте ссылку</span>'}
+ const n=list().length;$("#dot").className="dot "+(conn==="on"||conn==="poll"?"on":conn==="off"?"off":"");
+ $("#liveTx").textContent=(conn==="off"?"Нет связи с сервером ответов · ":conn==="re"?"Переподключаюсь… · ":conn==="wait"?"Подключаюсь… · ":"")+`Прислали ответы: ${n}`;
+};
+const tableRows=()=>list().map(([id,s])=>{const sc=scores[id]||{};const q=[0,1,2].map(k=>sc[k]);const tot=q.reduce((a,b)=>a+(b||0),0);
+ const pr=TASKS.map((t,k)=>k).filter(k=>TASKS[k].kind==="p");const ok=pr.filter(k=>s.ans[k]&&isRight(k,s.ans[k].a)).length;
+ return {name:s.name,q,tot,ok,pn:pr.length,sent:Object.keys(s.ans).length}});
+const drawFin=()=>{const el=$("#finT");if(!el)return;const rows=tableRows();
+ if(!rows.length){el.innerHTML='<p class="empty">Пока никто не прислал ответов.</p>';return}
+ el.innerHTML=`<table class="tbl"><thead><tr><th>Ученик</th>${[1,2,3].map(n=>`<th class="n">В${n}</th>`).join("")}<th class="n">Баллы</th><th class="n">Задачи верно</th></tr></thead><tbody>${
+  rows.map(r=>`<tr><td>${esc(r.name)}</td>${r.q.map(v=>`<td class="n">${v??"—"}</td>`).join("")}<td class="n tot">${r.tot} из 6</td><td class="n">${r.ok} из ${r.pn}</td></tr>`).join("")}</tbody></table>`};
+const drawBadge=()=>{const b=$("#bc");if(!b)return;const k=taskOf(cur);b.textContent=`${answered(k)} из ${list().length}`};
+
+/* ---------- панель «Ответы класса» ---------- */
+const drawPanel=()=>{
+ if(!panelOpen)return;const k=taskOf(cur);if(k<0){closePanel();return}
+ const t=TASKS[k],a=ANS[k];const rows=list();const got=rows.filter(([id,s])=>s.ans[k]);
+ $("#pTitle").textContent=`${t.label}: ответы класса`;
+ const good=t.kind==="p"?got.filter(([id,s])=>isRight(k,s.ans[k].a)).length:null;
+ $("#pCnt").textContent=`Ответили ${got.length} из ${rows.length}`+(good!==null?` · совпало с ответом: ${good}`:"");
+ $("#pRight").textContent=showRight?"Скрыть ответ":"Правильный ответ";
+ const rb=$("#pRightBox");rb.classList.toggle("show",showRight);rb.innerHTML=`<b>Ответ:</b> ${a.a}`;
+ const sc=scores;
+ const listEl=$("#pList");
+ if(!rows.length){listEl.innerHTML='<p class="empty">Пока никто не подключился. Ученики заходят по QR-коду с первого слайда.</p>';return}
+ listEl.innerHTML=rows.map(([id,s])=>{const x=s.ans[k];const ok=t.kind==="p"&&x&&isRight(k,x.a);
+  return `<div class="r${ok?" good":""}"><span class="nm">${esc(s.name)}</span><span class="tx">${x?esc(x.a):'<span style="color:var(--muted)">— нет ответа —</span>'}</span>${
+   t.kind==="q"?`<span class="pts" role="group" aria-label="Баллы: ${esc(s.name)}">${[0,1,2].map(p=>`<button class="pt" data-s="${esc(id)}" data-k="${k}" data-p="${p}" aria-pressed="${(sc[id]||{})[k]===p}">${p}</button>`).join("")}</span>`
+   :`<span class="mark">${ok?"✓ совпало":""}</span>`}</div>`}).join("");
+};
+const openPanel=()=>{if(!open){ask(-1);return}panelOpen=true;$("#panel").classList.add("show");drawPanel()};
+const closePanel=()=>{panelOpen=false;showRight=false;$("#panel").classList.remove("show")};
+$("#pClose").addEventListener("click",closePanel);
+$("#pRight").addEventListener("click",()=>{showRight=!showRight;drawPanel()});
+$("#pList").addEventListener("click",e=>{const b=e.target.closest(".pt");if(!b)return;const id=b.dataset.s,k=+b.dataset.k,p=+b.dataset.p;
+ scores[id]=scores[id]||{};scores[id][k]=scores[id][k]===p?undefined:p;ls.set("kr-score-"+code,scores);drawPanel()});
+
+const refresh=()=>{if(cur===0)drawTitle();drawBadge();drawPanel();if(cur===FIN)drawFin()};
+
+/* ---------- таймер ---------- */
+const beep=()=>{if(!actx)return;try{[0,.35,.7].forEach(d=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;o.connect(g);g.connect(actx.destination);const t=actx.currentTime+d;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.25);o.start(t);o.stop(t+.3)})}catch(e){}};
+const audio=()=>{if(actx)return;try{actx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}};
+const tick=()=>{const now=Date.now();
+ timers.forEach(t=>{if(t.run){t.rem-=now-t.last;t.last=now;if(t.rem<=0){t.rem=0;t.run=false;t.done=true;beep()}}});
+ if(isTask(cur))drawTimer()};
+const drawTimer=()=>{const t=timers[cur-T0],el=$("#tm");if(!el)return;
+ $("#arc").style.strokeDashoffset=C*(1-t.rem/LIMIT);$("#tt").innerHTML=t.done?"Время<br>вышло":fmt(t.rem);
+ el.classList.toggle("warn",t.rem<=30000);el.classList.toggle("done",t.done);
+ const p=$("#tp");const want=t.run?"pause":"play";if(p.dataset.ic!==want){p.dataset.ic=want;p.innerHTML=svg(want);p.setAttribute("aria-label",t.run?"Пауза":"Старт")}};
+const toggle=()=>{if(!isTask(cur))return;audio();const t=timers[cur-T0];if(t.done)return;t.run=!t.run;t.last=Date.now();drawTimer()};
+const reset=()=>{if(!isTask(cur))return;const t=timers[cur-T0];t.rem=LIMIT;t.done=false;t.run=false;drawTimer()};
+setInterval(tick,200);
+
+/* ---------- навигация ---------- */
+const render=()=>{
+ $("#slide").innerHTML=html(cur);
+ if(isTask(cur)){const t=timers[cur-T0];if(!t.seen){t.seen=true;t.run=true;t.last=Date.now()}drawTimer()}
+ $("#cnt").textContent=`${cur+1} / ${TOTAL}`;$("#prog").style.width=((cur+1)/TOTAL*100)+"%";
+ $("#prev").disabled=cur===0;$("#next").disabled=cur===TOTAL-1;
+ const h="#slide-"+(cur+1);if(location.hash!==h)history.replaceState(null,"",h);
+ refresh();
+};
+const ask=i=>{pending=i;$("#dlg").classList.add("show");$("#pin").value="";$("#pinErr").textContent="";$("#pin").focus()};
+const go=i=>{audio();if(i<0||i>=TOTAL||i===cur)return;if(needPin(i)&&!open){ask(i);return}closePanel();cur=i;render()};
+const fromHash=()=>{const m=location.hash.match(/^#slide-(\d+)$/);if(m){const i=+m[1]-1;if(i>=0&&i<TOTAL&&(!needPin(i)||open))cur=i}};
+fromHash();render();connect();
+addEventListener("hashchange",()=>{const p=cur;fromHash();if(p!==cur)render()});
+$("#prev").addEventListener("click",()=>go(cur-1));
+$("#next").addEventListener("click",()=>go(cur+1));
+let confirmNew=false,cnt;
+$("#slide").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.id==="tp")toggle();else if(b.id==="tr")reset();else if(b.id==="openP")openPanel();
+ else if(b.id==="newc"){if(!confirmNew){confirmNew=true;b.textContent="Точно? Ответы этого класса пропадут с экрана. Нажмите ещё раз";clearTimeout(cnt);cnt=setTimeout(()=>{confirmNew=false;const x=$("#newc");if(x)x.textContent="Новый класс (новый код)"},4000);return}
+  confirmNew=false;code=newCode();ls.set("kr-teacher-code",code);scores={};Object.keys(students).forEach(k=>delete students[k]);seen.clear();
+  timers.forEach(t=>Object.assign(t,{rem:LIMIT,run:false,last:0,seen:false,done:false}));render();connect()}
+ else if(b.id==="copyT"){const rows=tableRows();const txt=["Ученик\tВ1\tВ2\tВ3\tБаллы\tЗадачи верно",...rows.map(r=>[r.name,...r.q.map(v=>v??""),r.tot,r.ok].join("\t"))].join("\n");
+  try{await navigator.clipboard.writeText(txt);$("#copyS").textContent="Скопировано — вставьте в Excel или Google Таблицы"}catch(x){$("#copyS").textContent="Не получилось скопировать"}}
+});
+const fs=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){}};
+$("#fs").addEventListener("click",fs);
+document.addEventListener("keydown",e=>{
+ if($("#dlg").classList.contains("show")){if(e.key==="Escape")$("#dlg").classList.remove("show");return}
+ if(e.key==="Escape"&&panelOpen){closePanel();return}
+ if(e.target.closest&&e.target.closest("button")&&(e.key==="Enter"||e.key===" "))return;
+ if(e.key==="ArrowRight"||e.key==="PageDown"||e.key===" "){e.preventDefault();go(cur+1)}
+ else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();go(cur-1)}
+ else if(e.key==="Enter"||e.key==="p"||e.key==="з"){e.preventDefault();toggle()}
+ else if(e.key==="r"||e.key==="к")reset();
+ else if(e.key==="f"||e.key==="а")fs();
+ else if(e.key==="o"||e.key==="щ"){if(panelOpen)closePanel();else if(taskOf(cur)>=0)openPanel()}
+});
+let sx=null;
+addEventListener("touchstart",e=>{sx=e.touches[0].clientX;wake()},{passive:true});
+addEventListener("touchend",e=>{if(sx===null||panelOpen||$("#dlg").classList.contains("show"))return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)go(cur+(dx<0?1:-1));sx=null},{passive:true});
+let ht;const ctl=$("#ctl");
+const wake=()=>{ctl.classList.remove("hide");clearTimeout(ht);ht=setTimeout(()=>{if(!ctl.matches(":hover")&&!ctl.contains(document.activeElement))ctl.classList.add("hide")},2500)};
+addEventListener("pointermove",wake);wake();
+$("#cancel").addEventListener("click",()=>$("#dlg").classList.remove("show"));
+$("#pinForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ if($("#pin").value.trim()!==PIN){$("#pinErr").textContent="Неверный код";return}
+ open=true;try{sessionStorage.setItem("kr-open","1")}catch(x){}
+ $("#dlg").classList.remove("show");
+ if(pending===-1)openPanel();else{cur=pending??A0;render()}
+});
+}
+</script>
+</body>
+</html>
