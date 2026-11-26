@@ -3,137 +3,212 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Контрольная: ответы</title>
+<title>Контрольная работа</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: спокойный бланк ответа на телефоне: ничего лишнего, крупные поля
-   IDEA: листок контрольной в клетку с красными полями
-   PICTURE: само задание и поле для ответа
-   COLOUR and TYPE: бумага #fbfbf6, клетка #dde8f4, чернила #1c3faa, поля #d33a3f; Golos Text + Caveat
-   LAYOUT: одна колонка: имя → вкладки заданий → задание → ответ → «Отправить» */
-:root{color-scheme:light dark;--bg:light-dark(#fbfbf6,#141c25);--grid:light-dark(#e3ecf6,#1d2936);--card:light-dark(#fff,#1a2330);
---ink:light-dark(#151a23,#eef2f7);--muted:light-dark(#5b6574,#9aa6b5);--blue:light-dark(#1c3faa,#93b0ff);--red:light-dark(#d33a3f,#ff7b7f);
---line:light-dark(#c9d3df,#2f3d4d);--ok:light-dark(#1d7a46,#6fd39c);--okbg:light-dark(#e3f5ea,#163225)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: презентация для класса: один слайд, крупно, ничего лишнего
+   IDEA: листок в клетку с красными полями, показанный на проекторе
+   PICTURE: слайд 16:9 с условием и большим круговым таймером на 3 минуты
+   COLOUR and TYPE: бумага #fbfbf6, клетка #dde8f4, чернила #1c3faa, поля #d33a3f, ответы зелёным; Golos Text + Caveat
+   LAYOUT: слайд по центру тёмного экрана; управление снизу появляется только при движении мыши */
+:root{color-scheme:light;--room:#0e141b;--paper:#fbfbf6;--grid:#dde8f4;--ink:#151a23;--muted:#5b6574;--blue:#1c3faa;
+--red:#d33a3f;--line:#c9d3df;--ok:#1d7a46;
+--t-num:6.4cqw;--t-body:3cqw;--t-ask:3cqw;--t-small:1.6cqw;--t-ans:3.6cqw;--t-exp:2.05cqw;--t-big:12cqw;--t-title:6cqw;--pad:6cqw;--ml:4.2cqw}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;color:var(--ink);font:17px/1.5 "Golos Text",system-ui,sans-serif;background:var(--bg);
-background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;min-height:100dvh}
-.wrap{max-width:720px;margin:0 auto;padding:22px 16px 60px}
-h1{font-size:clamp(28px,6vw,38px);line-height:1.1;margin:0 0 4px;font-weight:800}
-.sub{color:var(--muted);margin:0 0 20px;font-size:15px}
-.box{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:20px}
-label{display:block;font-weight:600;margin:0 0 6px}
-input,textarea{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px}
-input:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 22%,transparent)}
-textarea{min-height:150px;resize:vertical}
-.btn{font:700 17px "Golos Text",sans-serif;min-height:52px;padding:12px 22px;border-radius:12px;border:0;background:var(--blue);color:#fff;cursor:pointer}
-.btn:disabled{opacity:.5;cursor:default}
-.btn.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
-.who{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 14px;font-size:15px;color:var(--muted)}
-.who b{color:var(--ink)}
-.lnk{background:none;border:0;color:var(--blue);font:inherit;font-size:15px;text-decoration:underline;cursor:pointer;min-height:44px;padding:0}
-.tabs{display:grid;gap:8px;margin:0 0 14px}.tg{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.tgl{width:78px;font-size:14px;color:var(--muted)}
-.tab{min-width:52px;min-height:46px;padding:6px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 15px "Golos Text",sans-serif;cursor:pointer;position:relative}
-.tab[aria-current=true]{border-color:var(--blue);background:var(--blue);color:#fff}
-.tab.sent::after{content:"";position:absolute;right:-4px;top:-4px;width:14px;height:14px;border-radius:50%;background:var(--ok);border:2px solid var(--bg)}
-.num{font-family:Caveat,cursive;color:var(--red);font-size:36px;line-height:1;margin:0 0 6px}
-.topic{font-size:13px;color:var(--muted);margin-left:8px;font-family:"Golos Text",sans-serif}
-.text{margin:0 0 14px}
-.fig{display:flex;justify-content:center;margin:0 0 14px}.fig svg{width:min(320px,100%);height:auto;color:var(--ink)}
-.status{font-size:15px;margin:0}
-.status.ok{color:var(--ok)}.status.err{color:var(--red)}
-.sentbox{background:var(--okbg);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:15px}
-.sentbox b{color:var(--ok)}
-.hint{font-size:14px;color:var(--muted);margin:8px 0 0}
-.err{color:var(--red);font-size:15px;min-height:22px;margin:8px 0 0}
-button:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 45%,transparent);outline-offset:2px}
+html,body{height:100%}
+body{margin:0;background:var(--room);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;overflow:hidden}
+.view{position:fixed;inset:0;display:grid;place-items:center}
+.stage{position:relative;width:min(100vw,calc(100dvh * 16 / 9));aspect-ratio:16/9;container-type:size;overflow:hidden;
+background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:2.1cqw 2.1cqw}
+.stage::before{content:"";position:absolute;top:0;bottom:0;left:var(--ml);width:2px;background:var(--red);opacity:.7}
+.prog{position:absolute;left:0;top:0;height:.5cqw;min-height:3px;background:var(--blue);transition:width .3s}
+.slide{position:absolute;inset:0;padding:var(--pad) var(--pad) var(--pad) calc(var(--ml) + 4cqw);display:flex;flex-direction:column;justify-content:center}
+.num{font-family:Caveat,cursive;color:var(--red);font-size:var(--t-num);line-height:1;margin:0 0 2cqw}
+.cond,.ask{font-size:var(--t-body);line-height:1.3;margin:0 0 .6em;text-wrap:pretty;max-width:66cqw}
+.ask{font-weight:600;margin:0}
+.ask em{font-style:normal;color:var(--blue)}
+.tfig{position:absolute;right:3.5cqw;top:31cqw;width:21cqw}.tfig svg{width:100%;height:auto;color:var(--ink)}
+/* таймер */
+.timer{position:absolute;right:4.5cqw;top:5cqw;width:17cqw;display:grid;justify-items:center;gap:1cqw}
+.ring{position:relative;width:17cqw;aspect-ratio:1}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring .bg{stroke:var(--line)}.ring .fg{stroke:var(--blue);transition:stroke .3s}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:4.1cqw;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.timer.warn .fg{stroke:var(--red)}.timer.warn b{color:var(--red)}
+.timer.done b{font-size:2.2cqw;text-align:center;line-height:1.1;color:var(--red)}
+.tctl{display:flex;gap:.8cqw}
+.tbtn{width:max(44px,4.2cqw);height:max(44px,4.2cqw);border-radius:50%;border:2px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer;display:grid;place-items:center;padding:0}
+.tbtn svg{width:45%;height:45%}
+@media(prefers-reduced-motion:no-preference){.timer.done .ring{animation:pulse 1s ease 3}@keyframes pulse{50%{transform:scale(1.06)}}}
+/* титул, сдача, ответы */
+.title h1{font-size:var(--t-title);line-height:1.05;margin:0 0 1.5cqw;font-weight:800;text-wrap:balance}
+.title .hand{font-family:Caveat,cursive;color:var(--blue);font-size:4.2cqw;margin:0 0 3cqw;line-height:1}
+.title .meta{font-size:var(--t-small);color:var(--muted);margin:0}
+.title .meta kbd{font:600 1em "Golos Text",sans-serif;border:1.5px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:.05em .45em;background:#fff;color:var(--ink)}
+.stop{align-items:center;text-align:center}
+.stop h1{font-family:Caveat,cursive;color:var(--red);font-size:var(--t-big);line-height:.95;margin:0 0 2.5cqw;font-weight:700}
+.stop p{font-size:2.6cqw;line-height:1.35;margin:0 0 .4em;max-width:62cqw;text-wrap:balance}
+.stop .sm{font-size:var(--t-small);color:var(--muted)}
+.ans .num{color:var(--ok)}
+.ans .q{font-size:var(--t-small);color:var(--muted);margin:0 0 1.4cqw;max-width:80cqw}
+.ans .a{font-size:var(--t-ans);line-height:1.2;font-weight:800;margin:0 0 2cqw;text-wrap:balance;max-width:80cqw}
+.ans .e{font-size:var(--t-exp);line-height:1.45;margin:0;max-width:80cqw;border-left:4px solid var(--ok);padding-left:1.6cqw;text-wrap:pretty}
+/* управление */
+.ctl{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:8px;border-radius:40px;
+background:rgba(14,20,27,.82);backdrop-filter:blur(6px);color:#e8edf3;transition:opacity .35s,transform .35s;z-index:3}
+.ctl.hide{opacity:0;transform:translate(-50%,10px);pointer-events:none}
+.cb{width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;display:grid;place-items:center}
+.cb:hover{background:rgba(255,255,255,.2)}.cb:disabled{opacity:.3;cursor:default}
+.cb svg{width:22px;height:22px}
+.cnt{font-variant-numeric:tabular-nums;font-size:15px;min-width:64px;text-align:center}
+button:focus-visible{outline:3px solid #8fb0ff;outline-offset:2px}
+.dlg{position:fixed;inset:0;display:none;place-items:center;background:rgba(8,14,22,.6);padding:16px;z-index:5}
+.dlg.show{display:grid}
+.box{background:var(--paper);border-radius:12px;padding:22px;width:min(360px,100%);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.box h2{margin:0 0 10px;font-size:22px}
+.box label{display:block;font-weight:600;margin-bottom:6px}
+.box input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:10px 12px}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.btn{font:600 16px "Golos Text",sans-serif;min-height:44px;padding:10px 18px;border-radius:10px;border:1.5px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--blue)}
+.err{color:var(--red);font-size:14px;min-height:20px;margin:6px 0 0}
+/* узкий экран (телефон вертикально): слайд на весь экран, обычные размеры */
+@media(max-width:700px) and (orientation:portrait){
+ body{overflow:auto}
+ .view{position:static;display:block}
+ .stage{width:100%;aspect-ratio:auto;min-height:100dvh;container-type:normal;background-size:22px 22px;
+  --t-num:44px;--t-body:21px;--t-small:15px;--t-ans:26px;--t-exp:17px;--t-big:72px;--t-title:36px;--pad:28px;--ml:18px}
+ .slide{position:relative;min-height:100dvh;padding:84px 18px 110px 40px;justify-content:flex-start}
+ .timer{position:static;order:-1;width:auto;grid-template-columns:auto auto;justify-content:start;align-items:center;gap:14px;margin-bottom:22px}
+ .ring{width:96px}.ring b{font-size:24px}.timer.done b{font-size:13px}
+ .cond,.ask{max-width:none}
+ .tfig{position:static;width:min(300px,90%);margin-top:18px}
+ .title .hand{font-size:28px;margin-bottom:18px}.stop p{font-size:20px}
+ .ans .e{padding-left:12px}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>Контрольная по физике</h1>
-  <p class="sub">Задания показывает учитель на экране. Здесь ты пишешь и отправляешь ответы.</p>
-  <div id="app"></div>
+<div class="view"><div class="stage" id="stage"><div class="prog" id="prog"></div><div id="slide"></div></div></div>
+<div class="ctl" id="ctl">
+  <button class="cb" id="prev" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span class="cnt" id="cnt">1 / 12</span>
+  <button class="cb" id="next" aria-label="Вперёд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button class="cb" id="fs" aria-label="Во весь экран"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </div>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+  <form class="box" id="pinForm">
+    <h2 id="dlgT">Открыть ответы</h2>
+    <label for="pin">Код учителя</label>
+    <input id="pin" inputmode="numeric" autocomplete="off">
+    <p class="err" id="pinErr"></p>
+    <div class="row"><button class="btn" type="submit">Открыть</button><button class="btn ghost" type="button" id="cancel">Отмена</button></div>
+  </form>
+</div>
+
 <script>
 {
-const TASKS=[{"kind": "q", "label": "Вопрос 1", "topic": "Механика", "text": "В ванну с водой в одном случае помещают полено из сосны (плотность сосны 400 кг/м³), а во втором случае полено из дуба такой же массы (плотность дуба 700 кг/м³). Сравните уровень воды в ванне в первом и втором случае. Ответ поясните. В обоих случаях вода из ванны не переливалась через край."}, {"kind": "q", "label": "Вопрос 2", "topic": "Механика", "text": "Два ученика одновременно измеряли атмосферное давление с помощью барометра: один, находясь в школьном дворе под открытым небом, другой — в кабинете физики на пятом этаже. Одинаковыми ли будут показания барометра? Если нет, то какой барометр покажет большее значение атмосферного давления? Ответ поясните."}, {"kind": "q", "label": "Вопрос 3", "topic": "Тепловые явления", "text": "В жаркий день туристы налили холодную воду из колодца в две одинаковые стеклянные бутылки. Одну из них завернули в сухое полотенце, а другую — в мокрое полотенце. Вода в какой бутылке нагреется быстрее? Ответ поясните."}, {"kind": "p", "label": "Задача 1", "topic": "Динамика", "text": "Деревянный брусок тянут по деревянной доске, расположенной горизонтально, с помощью пружины жёсткостью 200 Н/м. Коэффициент трения 0,3. Найдите массу бруска, если удлинение пружины 0,03 м, а брусок движется с ускорением 1 м/с²."}, {"kind": "p", "label": "Задача 2", "topic": "Динамика", "text": "Груз массой 0,2 кг подвешен на пружине жёсткостью 50 Н/м к потолку лифта. Лифт равноускоренно поднимается вверх на расстояние 8 м в течение 2 с. Каково удлинение пружины при установившемся движении груза?"}, {"kind": "p", "label": "Задача 3", "topic": "Динамика", "fig": "rod", "text": "Однородный стержень массой 4 кг (см. рисунок) подвешен на двух одинаковых невесомых вертикальных пружинах. Стержень неподвижен. Какова жёсткость каждой пружины, если удлинение каждой пружины равно 2,5 см?"}, {"kind": "p", "label": "Задача 4", "topic": "Динамика", "text": "Поезд массой 2000 т, движущийся со скоростью 72 км/ч, начал торможение. За 1 минуту поезд проехал 1020 м. Чему равна сила трения, действующая на поезд?"}];
+const TASKS=[
+ {c:"",q:"В ванну с водой в одном случае помещают полено из сосны (плотность сосны 400 кг/м³), а во втором случае полено из дуба такой же массы (плотность дуба 700 кг/м³). Сравните уровень воды в ванне в первом и втором случае. В обоих случаях вода из ванны не переливалась через край.",ex:1},
+ {c:"",q:"Два ученика одновременно измеряли атмосферное давление с помощью барометра: один, находясь в школьном дворе под открытым небом, другой — в кабинете физики на пятом этаже. Одинаковыми ли будут показания барометра? Если нет, то какой барометр покажет большее значение атмосферного давления?",ex:1},
+ {c:"",q:"В жаркий день туристы налили холодную воду из колодца в две одинаковые стеклянные бутылки. Одну из них завернули в сухое полотенце, а другую — в мокрое полотенце. Вода в какой бутылке нагреется быстрее?",ex:1},
+ {c:"Деревянный брусок тянут по деревянной доске, расположенной горизонтально, с помощью пружины жёсткостью 200 Н/м. Коэффициент трения 0,3.",q:"Найдите массу бруска, если удлинение пружины 0,03 м, а брусок движется с ускорением 1 м/с²."},
+ {c:"Груз массой 0,2 кг подвешен на пружине жёсткостью 50 Н/м к потолку лифта. Лифт равноускоренно поднимается вверх на расстояние 8 м в течение 2 с.",q:"Каково удлинение пружины при установившемся движении груза?"},
+ {c:"Однородный стержень массой 4 кг (см. рисунок) подвешен на двух одинаковых невесомых вертикальных пружинах. Стержень неподвижен.",q:"Какова жёсткость каждой пружины, если удлинение каждой пружины равно 2,5 см?",fig:1},
+ {c:"Поезд массой 2000 т, движущийся со скоростью 72 км/ч, начал торможение. За 1 минуту поезд проехал 1020 м.",q:"Чему равна сила трения, действующая на поезд?"},
+];
 const ROD=`<svg viewBox="0 0 300 190" fill="none" stroke="currentColor" stroke-width="2.2" aria-label="Рисунок: стержень подвешен к потолку на двух одинаковых вертикальных пружинах">
  <path d="M20 14H280"/>${Array.from({length:17},(_,i)=>`<path d="M${30+i*15} 14l-10 -11" stroke-width="1.5"/>`).join("")}
  ${[90,210].map(x=>`<path d="M${x} 14v12${Array.from({length:7},(_,i)=>`c-22 0 -22 16 0 16`).join("")}v16" stroke-width="2"/>`).join("")}
  <rect x="40" y="158" width="220" height="12" fill="currentColor" fill-opacity=".45"/></svg>`;
+const ANS=JSON.parse(decodeURIComponent(escape(atob("W3siYSI6ICLQo9GA0L7QstC10L3RjCDQstC+0LTRiyDQvtC00LjQvdCw0LrQvtCy0YvQuS4iLCAiZSI6ICLQn9C70L7RgtC90L7RgdGC0Lgg0YHQvtGB0L3RiyDQuCDQtNGD0LHQsCDQvNC10L3RjNGI0LUg0L/Qu9C+0YLQvdC+0YHRgtC4INCy0L7QtNGLLCDQv9C+0Y3RgtC+0LzRgyDQvtCx0LAg0L/QvtC70LXQvdCwINC/0LvQsNCy0LDRjtGCLiDQoyDQv9C70LDQstCw0Y7RidC10LPQviDRgtC10LvQsCDRgdC40LvQsCDQkNGA0YXQuNC80LXQtNCwINGA0LDQstC90LAg0YHQuNC70LUg0YLRj9C20LXRgdGC0LguINCc0LDRgdGB0Ysg0L7QtNC40L3QsNC60L7QstGL0LUsINC30L3QsNGH0LjRgiwg0L7QtNC40L3QsNC60L7QstGLINC4INCy0YvRgtCw0LvQutC40LLQsNGO0YnQuNC1INGB0LjQu9GLLCDQsCDQt9C90LDRh9C40YIsINC4INC+0LHRitGR0LzRiyDQstGL0YLQtdGB0L3QtdC90L3QvtC5INCy0L7QtNGLLiJ9LCB7ImEiOiAi0KDQsNC30L3Ri9C80LguINCR0L7Qu9GM0YjQtSDQv9C+0LrQsNC20LXRgiDQsdCw0YDQvtC80LXRgtGAINCyINGI0LrQvtC70YzQvdC+0Lwg0LTQstC+0YDQtS4iLCAiZSI6ICLQkNGC0LzQvtGB0YTQtdGA0L3QvtC1INC00LDQstC70LXQvdC40LUg0YPQvNC10L3RjNGI0LDQtdGC0YHRjyDRgSDQstGL0YHQvtGC0L7QuS4g0J/Rj9GC0YvQuSDRjdGC0LDQtiDQstGL0YjQtSDQtNCy0L7RgNCwLCDQv9C+0Y3RgtC+0LzRgyDQtNCw0LLQu9C10L3QuNC1INGC0LDQvCDQvNC10L3RjNGI0LUuIn0sIHsiYSI6ICLQkiDQsdGD0YLRi9C70LrQtSwg0LfQsNCy0ZHRgNC90YPRgtC+0Lkg0LIg0YHRg9GF0L7QtSDQv9C+0LvQvtGC0LXQvdGG0LUuIiwgImUiOiAi0JLQvtC00LAg0LjQtyDQvNC+0LrRgNC+0LPQviDQv9C+0LvQvtGC0LXQvdGG0LAg0LjRgdC/0LDRgNGP0LXRgtGB0Y8sINCwINC40YHQv9Cw0YDQtdC90LjQtSDQvtGC0LHQuNGA0LDQtdGCINGC0LXQv9C70L7RgtGDINGDINC/0L7Qu9C+0YLQtdC90YbQsCDQuCDQsdGD0YLRi9C70LrQuC4g0J/QvtGN0YLQvtC80YMg0LHRg9GC0YvQu9C60LAg0LIg0LzQvtC60YDQvtC8INC/0L7Qu9C+0YLQtdC90YbQtSDQvtGF0LvQsNC20LTQsNC10YLRgdGPINC4INC90LDQs9GA0LXQstCw0LXRgtGB0Y8g0LzQtdC00LvQtdC90L3QtdC1LiJ9LCB7ImEiOiAibSA9IDEsNSDQutCzIiwgImUiOiAiSUkg0LfQsNC60L7QvSDQndGM0Y7RgtC+0L3QsCAo0L7RgdGMIHgg0L/QviDQtNCy0LjQttC10L3QuNGOKTogRjxzdWI+0YPQv9GAPC9zdWI+IOKIkiBGPHN1Yj7RgtGAPC9zdWI+ID0gbWEsINGC0L4g0LXRgdGC0Ywga86UbCDiiJIgzrxtZyA9IG1hLjxicj5tID0ga86UbCAvIChhICsgzrxnKSA9IDIwMMK3MCwwMyAvICgxICsgMCwzwrcxMCkgPSA2IC8gNCA9IDEsNSDQutCzLiJ9LCB7ImEiOiAizpRsID0gMCwwNTYg0LwgPSA1LDYg0YHQvCIsICJlIjogItCb0LjRhNGCINGA0LDQt9Cz0L7QvdGP0LXRgtGB0Y8g0LjQtyDQv9C+0LrQvtGPOiBTID0gYXTCsi8yLCDQvtGC0YHRjtC00LAgYSA9IDJTL3TCsiA9IDLCtzggLyAywrIgPSA0INC8L9GBwrIuPGJyPklJINC30LDQutC+0L0g0J3RjNGO0YLQvtC90LAgKNC+0YHRjCB5INCy0LLQtdGA0YUpOiBrzpRsIOKIkiBtZyA9IG1hIOKHkiDOlGwgPSBtKGcgKyBhKS9rID0gMCwywrcoMTAgKyA0KSAvIDUwID0gMCwwNTYg0LwuIn0sIHsiYSI6ICJrID0gODAwINCdL9C8IiwgImUiOiAi0KHRgtC10YDQttC10L3RjCDQvdC10L/QvtC00LLQuNC20LXQvSwg0L/RgNGD0LbQuNC90Ysg0YDQsNGB0YLRj9C90YPRgtGLINC+0LTQuNC90LDQutC+0LLQvjogMmvOlGwgPSBtZy48YnI+ayA9IG1nIC8gKDLOlGwpID0gNMK3MTAgLyAoMsK3MCwwMjUpID0gODAwINCdL9C8LiJ9LCB7ImEiOiAiRjxzdWI+0YLRgDwvc3ViPiA9IDIwMCDQutCdIiwgImUiOiAiduKCgCA9IDcyINC60Lwv0YcgPSAyMCDQvC/RgSwgdCA9IDYwINGBLCBtID0gMsK3MTDigbYg0LrQsy48YnI+UyA9IHbigoB0IOKIkiBhdMKyLzIg4oeSIGEgPSAyKHbigoB0IOKIkiBTKS90wrIgPSAywrcoMTIwMCDiiJIgMTAyMCkgLyAzNjAwID0gMCwxINC8L9GBwrIuPGJyPklJINC30LDQutC+0L0g0J3RjNGO0YLQvtC90LA6IEY8c3ViPtGC0YA8L3N1Yj4gPSBtYSA9IDLCtzEw4oG2wrcwLDEgPSAywrcxMOKBtSDQnSA9IDIwMCDQutCdLiJ9XQ=="))));
+const PIN="1919";
+const LIMIT=300000;
+const N=TASKS.length, T0=1, STOP=N+1, A0=N+2, TOTAL=2*N+2; // 0 титул, 1..5 задания, 6 сдача, 7..11 ответы
 const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const params=new URLSearchParams(location.search);
-let code=(params.get("k")||"").toLowerCase().replace(/[^a-z0-9]/g,"");
-let sid=ls.get("kr-sid",null);if(!sid){sid=Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);ls.set("kr-sid",sid)}
-let name=ls.get("kr-name","");
-let cur=0;
-const K=()=>"kr-"+code;
-let st=ls.get(K(),{drafts:{},sent:{}});
-const save=()=>ls.set(K(),st);
-const app=$("#app");
+let cur=0,open=false,pending=null,actx=null;
+try{open=sessionStorage.getItem("zachet-open")==="1"}catch(e){}
+const timers=TASKS.map(()=>({rem:LIMIT,run:false,last:0,seen:false,done:false}));
+const isTask=i=>i>=T0&&i<T0+N, isAns=i=>i>=A0;
+const R=46,C=2*Math.PI*R;
+const NQ=TASKS.filter(t=>t.ex).length;
+const ICON={play:'<path d="M8 5l11 7-11 7z" fill="currentColor" stroke="none"/>',pause:'<path d="M8 5v14M16 5v14"/>',reset:'<path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/>'};
+const svg=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg>`;
+const fmt=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 
-const viewCode=()=>{app.innerHTML=`<div class="box"><label for="c">Код класса</label>
- <input id="c" inputmode="text" autocomplete="off" maxlength="8" placeholder="например, 4k7q2m">
- <p class="hint">Код написан на экране у учителя. Можно просто отсканировать QR-код.</p>
- <div class="row"><button class="btn" id="go">Дальше</button></div><p class="err" id="e"></p></div>`;
- const go=()=>{const v=$("#c").value.trim().toLowerCase().replace(/[^a-z0-9]/g,"");if(v.length<4){$("#e").textContent="Проверь код: он из 6 букв и цифр";return}
-  code=v;history.replaceState(null,"","?k="+code);st=ls.get(K(),{drafts:{},sent:{}});route()};
- $("#go").addEventListener("click",go);$("#c").addEventListener("keydown",e=>{if(e.key==="Enter")go()});$("#c").focus()};
-
-const viewName=()=>{app.innerHTML=`<div class="box"><label for="n">Фамилия и имя</label>
- <input id="n" autocomplete="name" maxlength="40" placeholder="Иванов Пётр" value="${esc(name)}">
- <p class="hint">Так учитель увидит твои ответы.</p>
- <div class="row"><button class="btn" id="go">Начать</button></div><p class="err" id="e"></p></div>`;
- const go=()=>{const v=$("#n").value.trim().replace(/\s+/g," ");if(v.length<2){$("#e").textContent="Напиши фамилию и имя";return}
-  name=v;ls.set("kr-name",name);fetch("https://ntfy.sh/fz26kr-"+code,{method:"POST",body:JSON.stringify({v:1,s:sid,n:name,t:-1,ts:Date.now()})}).catch(()=>{});route()};
- $("#go").addEventListener("click",go);$("#n").addEventListener("keydown",e=>{if(e.key==="Enter")go()});$("#n").focus()};
-
-const tm=ts=>new Date(ts).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
-const viewTask=()=>{
- const t=TASKS[cur],sent=st.sent[cur],draft=st.drafts[cur]??(sent?sent.a:"");
- app.innerHTML=`<div class="who"><span>Ты: <b id="nm"></b></span><button class="lnk" id="chg">Сменить имя</button></div>
- <div class="tabs">${[["q","Вопросы"],["p","Задачи"]].map(([kd,lab])=>`<div class="tg"><span class="tgl">${lab}</span>${TASKS.map((x,i)=>x.kind!==kd?"":`<button class="tab${st.sent[i]?" sent":""}" data-i="${i}" aria-current="${i===cur}" aria-label="${x.label}${st.sent[i]?", отправлено":""}">${x.label.replace(/\D+/g,"")}</button>`).join("")}</div>`).join("")}</div>
- <div class="box"><p class="num">${t.label}<span class="topic">${t.topic}</span></p>
-  <p class="text">${t.text}</p>${t.fig?`<div class="fig">${ROD}</div>`:""}
-  ${t.kind==="q"?`<label for="a">Ответ и объяснение</label><textarea id="a" maxlength="1500" placeholder="Ответ: … Потому что …"></textarea>`
-   :`<label for="a">Ответ (число и единицы)</label><input id="a" maxlength="200" placeholder="например, 2 кг" autocomplete="off">`}
-  <div class="row"><button class="btn" id="send">${sent?"Отправить исправленный":"Отправить"}</button>${cur<TASKS.length-1?`<button class="btn ghost" id="next">Следующее →</button>`:""}</div>
-  <p class="status" id="s" aria-live="polite"></p>
-  ${sent?`<div class="sentbox"><b>Отправлено в ${tm(sent.ts)}.</b> Учитель видит твой ответ. Можно исправить и отправить ещё раз.</div>`:""}
- </div>`;
- $("#nm").textContent=name;$("#a").value=draft;
- $("#a").addEventListener("input",e=>{st.drafts[cur]=e.target.value;save()});
- $("#chg").addEventListener("click",()=>{name="";viewName()});
- document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{cur=+b.dataset.i;viewTask()}));
- const nx=$("#next");if(nx)nx.addEventListener("click",()=>{cur++;viewTask();scrollTo(0,0)});
- $("#send").addEventListener("click",send);
- if(t.kind==="p")$("#a").addEventListener("keydown",e=>{if(e.key==="Enter")send()});
+const html=i=>{
+ if(i===0)return `<div class="slide title"><p class="num">Физика</p><h1>Контрольная работа</h1>
+   <p class="hand">3 вопроса и 4 задачи · 5 минут на каждое</p>
+   <p class="meta">В вопросах — ответ и объяснение, в задачах — дано, решение, ответ. Листать — <kbd>→</kbd> <kbd>←</kbd>, таймер — <kbd>Enter</kbd>, во весь экран — <kbd>F</kbd></p></div>`;
+ if(isTask(i)){const k=i-T0,t=TASKS[k];
+  return `<div class="slide"><p class="num">${t.ex?`Вопрос ${k+1}`:`Задача ${k+1-NQ}`}</p>${t.c?`<p class="cond">${t.c}</p>`:""}<p class="ask">${t.q}${t.ex?` <em>Ответ поясните.</em>`:""}</p>${t.fig?`<div class="tfig">${ROD}</div>`:""}
+   <div class="timer" id="tm"><div class="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="${R}" fill="none" stroke-width="7"/><circle class="fg" id="arc" cx="50" cy="50" r="${R}" fill="none" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}"/></svg><b id="tt"></b></div>
+   <div class="tctl"><button class="tbtn" id="tp" aria-label="Пауза"></button><button class="tbtn" id="tr" aria-label="Сначала">${svg("reset")}</button></div></div></div>`}
+ if(i===STOP)return `<div class="slide stop"><h1>Сдавайте работы</h1><p>Отправьте решения учителю.</p><p class="sm">Подпишите фамилию, имя и класс. Дальше проверяем вместе.</p></div>`;
+ const k=i-A0,t=TASKS[k],a=ANS[k];
+ return `<div class="slide ans"><p class="num">Ответ ${t.ex?`к вопросу ${k+1}`:`к задаче ${k+1-NQ}`}</p><p class="q">${t.q}</p><p class="a">${a.a}</p><p class="e">${a.e}</p></div>`;
 };
-let busy=false,retry=null;
-const send=async()=>{
- if(busy)return;const a=$("#a").value.trim();const s=$("#s");
- if(!a){s.className="status err";s.textContent="Сначала напиши ответ";return}
- busy=true;$("#send").disabled=true;s.className="status";s.textContent="Отправляю…";
- const body=JSON.stringify({v:1,s:sid,n:name.slice(0,40),t:cur,a:a.slice(0,1500),ts:Date.now()});
- const i=cur;
- try{
-  const r=await fetch("https://ntfy.sh/fz26kr-"+code,{method:"POST",body});
-  if(!r.ok)throw new Error(r.status);
-  st.sent[i]={a,ts:Date.now()};delete st.drafts[i];save();busy=false;viewTask();
-  const s2=$("#s");if(s2){s2.className="status ok";s2.textContent="Ответ отправлен ✓"}
- }catch(e){
-  busy=false;const b=$("#send");if(b)b.disabled=false;
-  s.className="status err";s.textContent=String(e.message)==="429"?"Слишком много ответов сразу. Подожди 10 секунд — отправлю ещё раз сам.":"Не получилось отправить. Проверь интернет — попробую ещё раз через 10 секунд.";
-  clearTimeout(retry);retry=setTimeout(()=>{if(cur===i&&!st.sent[i])send()},10000);
- }
+const beep=()=>{if(!actx)return;try{[0,.35,.7].forEach(d=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;o.connect(g);g.connect(actx.destination);const t=actx.currentTime+d;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.25);o.start(t);o.stop(t+.3)})}catch(e){}};
+const audio=()=>{if(actx)return;try{actx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}};
+const tick=()=>{
+ const now=Date.now();
+ timers.forEach(t=>{if(t.run){t.rem-=now-t.last;t.last=now;if(t.rem<=0){t.rem=0;t.run=false;t.done=true;beep()}}});
+ if(isTask(cur))drawTimer();
 };
-const route=()=>{if(!code)return viewCode();if(!name)return viewName();viewTask()};
-route();
+const drawTimer=()=>{
+ const t=timers[cur-T0],el=$("#tm");if(!el)return;
+ $("#arc").style.strokeDashoffset=C*(1-t.rem/LIMIT);
+ $("#tt").innerHTML=t.done?"Время<br>вышло":fmt(t.rem);
+ el.classList.toggle("warn",t.rem<=30000);el.classList.toggle("done",t.done);
+ const p=$("#tp");const want=t.run?"pause":"play";
+ if(p.dataset.ic!==want){p.dataset.ic=want;p.innerHTML=svg(want);p.setAttribute("aria-label",t.run?"Пауза":"Старт")}
+};
+const toggle=()=>{if(!isTask(cur))return;audio();const t=timers[cur-T0];if(t.done)return;t.run=!t.run;t.last=Date.now();drawTimer()};
+const reset=()=>{if(!isTask(cur))return;const t=timers[cur-T0];t.rem=LIMIT;t.done=false;t.run=false;drawTimer()};
+setInterval(tick,200);
+
+const render=()=>{
+ $("#slide").innerHTML=html(cur);
+ if(isTask(cur)){const t=timers[cur-T0];if(!t.seen){t.seen=true;t.run=true;t.last=Date.now()}drawTimer()}
+ $("#cnt").textContent=`${cur+1} / ${TOTAL}`;
+ $("#prog").style.width=((cur+1)/TOTAL*100)+"%";
+ $("#prev").disabled=cur===0;$("#next").disabled=cur===TOTAL-1;
+ const h="#slide-"+(cur+1);if(location.hash!==h)history.replaceState(null,"",h);
+};
+const ask=i=>{pending=i;$("#dlg").classList.add("show");$("#pin").value="";$("#pinErr").textContent="";$("#pin").focus()};
+const go=i=>{audio();if(i<0||i>=TOTAL||i===cur)return;if(isAns(i)&&!open){ask(i);return}cur=i;render()};
+const fromHash=()=>{const m=location.hash.match(/^#slide-(\d+)$/);if(m){const i=+m[1]-1;if(i>=0&&i<TOTAL&&(!isAns(i)||open))cur=i}};
+fromHash();render();
+addEventListener("hashchange",()=>{const p=cur;fromHash();if(p!==cur)render()});
+$("#prev").addEventListener("click",()=>go(cur-1));
+$("#next").addEventListener("click",()=>go(cur+1));
+$("#slide").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="tp")toggle();if(b.id==="tr")reset()});
+const fs=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){}};
+$("#fs").addEventListener("click",fs);
+document.addEventListener("keydown",e=>{
+ if($("#dlg").classList.contains("show")){if(e.key==="Escape")$("#dlg").classList.remove("show");return}
+ if(e.target.closest&&e.target.closest("button")&&(e.key==="Enter"||e.key===" "))return;
+ if(e.key==="ArrowRight"||e.key==="PageDown"||e.key===" "){e.preventDefault();go(cur+1)}
+ else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();go(cur-1)}
+ else if(e.key==="Enter"||e.key==="p"||e.key==="з"){e.preventDefault();toggle()}
+ else if(e.key==="r"||e.key==="к")reset();
+ else if(e.key==="f"||e.key==="а")fs();
+});
+let sx=null;
+addEventListener("touchstart",e=>{sx=e.touches[0].clientX;wake()},{passive:true});
+addEventListener("touchend",e=>{if(sx===null||$("#dlg").classList.contains("show"))return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)go(cur+(dx<0?1:-1));sx=null},{passive:true});
+let ht;const ctl=$("#ctl");
+const wake=()=>{ctl.classList.remove("hide");clearTimeout(ht);ht=setTimeout(()=>{if(!ctl.matches(":hover")&&!ctl.contains(document.activeElement))ctl.classList.add("hide")},2500)};
+addEventListener("pointermove",wake);wake();
+$("#cancel").addEventListener("click",()=>$("#dlg").classList.remove("show"));
+$("#pinForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ if($("#pin").value.trim()===PIN){open=true;try{sessionStorage.setItem("zachet-open","1")}catch(x){}
+  $("#dlg").classList.remove("show");cur=pending??A0;render()}
+ else $("#pinErr").textContent="Неверный код";
+});
 }
 </script>
 </body>
