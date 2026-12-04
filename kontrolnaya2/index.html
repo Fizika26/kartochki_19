@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Контрольная работа 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: презентация для класса: один слайд, крупно, ничего лишнего
+   IDEA: листок в клетку с красными полями, показанный на проекторе
+   PICTURE: слайд 16:9 с условием и большим круговым таймером на 3 минуты
+   COLOUR and TYPE: бумага #fbfbf6, клетка #dde8f4, чернила #1c3faa, поля #d33a3f, ответы зелёным; Golos Text + Caveat
+   LAYOUT: слайд по центру тёмного экрана; управление снизу появляется только при движении мыши */
+:root{color-scheme:light;--room:#0e141b;--paper:#fbfbf6;--grid:#dde8f4;--ink:#151a23;--muted:#5b6574;--blue:#1c3faa;
+--red:#d33a3f;--line:#c9d3df;--ok:#1d7a46;
+--t-num:6.4cqw;--t-body:3cqw;--t-ask:3cqw;--t-small:1.6cqw;--t-ans:3.6cqw;--t-exp:2.05cqw;--t-big:12cqw;--t-title:6cqw;--pad:6cqw;--ml:4.2cqw}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--room);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;overflow:hidden}
+.view{position:fixed;inset:0;display:grid;place-items:center}
+.stage{position:relative;width:min(100vw,calc(100dvh * 16 / 9));aspect-ratio:16/9;container-type:size;overflow:hidden;
+background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:2.1cqw 2.1cqw}
+.stage::before{content:"";position:absolute;top:0;bottom:0;left:var(--ml);width:2px;background:var(--red);opacity:.7}
+.prog{position:absolute;left:0;top:0;height:.5cqw;min-height:3px;background:var(--blue);transition:width .3s}
+.slide{position:absolute;inset:0;padding:var(--pad) var(--pad) var(--pad) calc(var(--ml) + 4cqw);display:flex;flex-direction:column;justify-content:center}
+.num{font-family:Caveat,cursive;color:var(--red);font-size:var(--t-num);line-height:1;margin:0 0 2cqw}
+.cond,.ask{font-size:var(--t-body);line-height:1.3;margin:0 0 .6em;text-wrap:pretty;max-width:66cqw}
+.ask{font-weight:600;margin:0}
+.ask em{font-style:normal;color:var(--blue)}
+.tfig{position:absolute;right:3.5cqw;top:31cqw;width:21cqw}.tfig svg{width:100%;height:auto;color:var(--ink)}
+/* таймер */
+.timer{position:absolute;right:4.5cqw;top:5cqw;width:17cqw;display:grid;justify-items:center;gap:1cqw}
+.ring{position:relative;width:17cqw;aspect-ratio:1}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring .bg{stroke:var(--line)}.ring .fg{stroke:var(--blue);transition:stroke .3s}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:4.1cqw;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.timer.warn .fg{stroke:var(--red)}.timer.warn b{color:var(--red)}
+.timer.done b{font-size:2.2cqw;text-align:center;line-height:1.1;color:var(--red)}
+.tctl{display:flex;gap:.8cqw}
+.tbtn{width:max(44px,4.2cqw);height:max(44px,4.2cqw);border-radius:50%;border:2px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer;display:grid;place-items:center;padding:0}
+.tbtn svg{width:45%;height:45%}
+@media(prefers-reduced-motion:no-preference){.timer.done .ring{animation:pulse 1s ease 3}@keyframes pulse{50%{transform:scale(1.06)}}}
+/* титул, сдача, ответы */
+.title h1{font-size:var(--t-title);line-height:1.05;margin:0 0 1.5cqw;font-weight:800;text-wrap:balance}
+.title .hand{font-family:Caveat,cursive;color:var(--blue);font-size:4.2cqw;margin:0 0 3cqw;line-height:1}
+.title .meta{font-size:var(--t-small);color:var(--muted);margin:0}
+.title .meta kbd{font:600 1em "Golos Text",sans-serif;border:1.5px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:.05em .45em;background:#fff;color:var(--ink)}
+.stop{align-items:center;text-align:center}
+.stop h1{font-family:Caveat,cursive;color:var(--red);font-size:var(--t-big);line-height:.95;margin:0 0 2.5cqw;font-weight:700}
+.stop p{font-size:2.6cqw;line-height:1.35;margin:0 0 .4em;max-width:62cqw;text-wrap:balance}
+.stop .sm{font-size:var(--t-small);color:var(--muted)}
+.ans .num{color:var(--ok)}
+.ans .q{font-size:var(--t-small);color:var(--muted);margin:0 0 1.4cqw;max-width:80cqw}
+.ans .a{font-size:var(--t-ans);line-height:1.2;font-weight:800;margin:0 0 2cqw;text-wrap:balance;max-width:80cqw}
+.ans .e{font-size:var(--t-exp);line-height:1.45;margin:0;max-width:80cqw;border-left:4px solid var(--ok);padding-left:1.6cqw;text-wrap:pretty}
+/* управление */
+.ctl{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:8px;border-radius:40px;
+background:rgba(14,20,27,.82);backdrop-filter:blur(6px);color:#e8edf3;transition:opacity .35s,transform .35s;z-index:3}
+.ctl.hide{opacity:0;transform:translate(-50%,10px);pointer-events:none}
+.cb{width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;display:grid;place-items:center}
+.cb:hover{background:rgba(255,255,255,.2)}.cb:disabled{opacity:.3;cursor:default}
+.cb svg{width:22px;height:22px}
+.cnt{font-variant-numeric:tabular-nums;font-size:15px;min-width:64px;text-align:center}
+button:focus-visible{outline:3px solid #8fb0ff;outline-offset:2px}
+.dlg{position:fixed;inset:0;display:none;place-items:center;background:rgba(8,14,22,.6);padding:16px;z-index:5}
+.dlg.show{display:grid}
+.box{background:var(--paper);border-radius:12px;padding:22px;width:min(360px,100%);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.box h2{margin:0 0 10px;font-size:22px}
+.box label{display:block;font-weight:600;margin-bottom:6px}
+.box input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:10px 12px}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.btn{font:600 16px "Golos Text",sans-serif;min-height:44px;padding:10px 18px;border-radius:10px;border:1.5px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--blue)}
+.err{color:var(--red);font-size:14px;min-height:20px;margin:6px 0 0}
+/* узкий экран (телефон вертикально): слайд на весь экран, обычные размеры */
+@media(max-width:700px) and (orientation:portrait){
+ body{overflow:auto}
+ .view{position:static;display:block}
+ .stage{width:100%;aspect-ratio:auto;min-height:100dvh;container-type:normal;background-size:22px 22px;
+  --t-num:44px;--t-body:21px;--t-small:15px;--t-ans:26px;--t-exp:17px;--t-big:72px;--t-title:36px;--pad:28px;--ml:18px}
+ .slide{position:relative;min-height:100dvh;padding:84px 18px 110px 40px;justify-content:flex-start}
+ .timer{position:static;order:-1;width:auto;grid-template-columns:auto auto;justify-content:start;align-items:center;gap:14px;margin-bottom:22px}
+ .ring{width:96px}.ring b{font-size:24px}.timer.done b{font-size:13px}
+ .cond,.ask{max-width:none}
+ .tfig{position:static;width:min(300px,90%);margin-top:18px}
+ .title .hand{font-size:28px;margin-bottom:18px}.stop p{font-size:20px}
+ .ans .e{padding-left:12px}
+}
+</style>
+</head>
+<body>
+<div class="view"><div class="stage" id="stage"><div class="prog" id="prog"></div><div id="slide"></div></div></div>
+<div class="ctl" id="ctl">
+  <button class="cb" id="prev" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span class="cnt" id="cnt">1 / 12</span>
+  <button class="cb" id="next" aria-label="Вперёд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button class="cb" id="fs" aria-label="Во весь экран"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+  <form class="box" id="pinForm">
+    <h2 id="dlgT">Открыть ответы</h2>
+    <label for="pin">Код учителя</label>
+    <input id="pin" inputmode="numeric" autocomplete="off">
+    <p class="err" id="pinErr"></p>
+    <div class="row"><button class="btn" type="submit">Открыть</button><button class="btn ghost" type="button" id="cancel">Отмена</button></div>
+  </form>
+</div>
+
+<script>
+{
+const TASKS=[
+ {c:"",q:"Как меняется температура газа при его быстром сжатии?",ex:1},
+ {c:"",q:"Две лампы, рассчитанные на одинаковое напряжение, но потребляющие различную мощность, включены в электрическую сеть последовательно. Какая лампа будет гореть ярче?",ex:1},
+ {c:"",q:"После захода Солнца на Земле темнеет не сразу, некоторое время длятся сумерки. Можно ли наблюдать сумерки на Луне?",ex:1},
+ {c:"Деревянный брусок тянут по деревянной доске, расположенной горизонтально, с помощью пружины жёсткостью 250 Н/м. Коэффициент трения 0,2.",q:"Найдите массу бруска, если удлинение пружины 0,04 м, а брусок движется с ускорением 0,5 м/с²."},
+ {c:"Груз массой 0,3 кг подвешен на пружине жёсткостью 100 Н/м к потолку лифта. Лифт равноускоренно поднимается вверх на расстояние 12 м в течение 2 с.",q:"Каково удлинение пружины при установившемся движении груза?"},
+ {c:"Однородный стержень массой 5 кг (см. рисунок) подвешен на двух одинаковых невесомых вертикальных пружинах. Стержень неподвижен.",q:"Какова жёсткость каждой пружины, если удлинение каждой пружины равно 2 см?",fig:1},
+ {c:"Поезд массой 1500 т, движущийся со скоростью 90 км/ч, начал торможение. За 1 минуту поезд проехал 1320 м.",q:"Чему равна сила трения, действующая на поезд?"},
+];
+const ROD=`<svg viewBox="0 0 300 190" fill="none" stroke="currentColor" stroke-width="2.2" aria-label="Рисунок: стержень подвешен к потолку на двух одинаковых вертикальных пружинах">
+ <path d="M20 14H280"/>${Array.from({length:17},(_,i)=>`<path d="M${30+i*15} 14l-10 -11" stroke-width="1.5"/>`).join("")}
+ ${[90,210].map(x=>`<path d="M${x} 14v12${Array.from({length:7},(_,i)=>`c-22 0 -22 16 0 16`).join("")}v16" stroke-width="2"/>`).join("")}
+ <rect x="40" y="158" width="220" height="12" fill="currentColor" fill-opacity=".45"/></svg>`;
+const ANS=JSON.parse(decodeURIComponent(escape(atob("W3siYSI6ICLQotC10LzQv9C10YDQsNGC0YPRgNCwINCz0LDQt9CwINC/0L7QstGL0YjQsNC10YLRgdGPLiIsICJlIjogItCf0YDQuCDRgdC20LDRgtC40Lgg0L3QsNC0INCz0LDQt9C+0Lwg0YHQvtCy0LXRgNGI0LDRjtGCINGA0LDQsdC+0YLRgy4g0JXRgdC70Lgg0YHQttCw0YLQuNC1INCx0YvRgdGC0YDQvtC1LCDQs9Cw0Lcg0L3QtSDRg9GB0L/QtdCy0LDQtdGCINC+0YLQtNCw0YLRjCDRjdC90LXRgNCz0LjRjiDQvtC60YDRg9C20LDRjtGJ0LjQvCDRgtC10LvQsNC8LCDQuCDQstGB0Y8g0YDQsNCx0L7RgtCwINC40LTRkdGCINC90LAg0YPQstC10LvQuNGH0LXQvdC40LUg0LXQs9C+INCy0L3Rg9GC0YDQtdC90L3QtdC5INGN0L3QtdGA0LPQuNC4LCDQv9C+0Y3RgtC+0LzRgyDRgtC10LzQv9C10YDQsNGC0YPRgNCwINGA0LDRgdGC0ZHRgi4ifSwgeyJhIjogItCb0LDQvNC/0LAg0LzQtdC90YzRiNC10Lkg0LzQvtGJ0L3QvtGB0YLQuC4iLCAiZSI6ICLQmNC3IFAgPSBVwrIvUjog0L/RgNC4INC+0LTQuNC90LDQutC+0LLQvtC8INC90L7QvNC40L3QsNC70YzQvdC+0Lwg0L3QsNC/0YDRj9C20LXQvdC40Lgg0YMg0LvQsNC80L/RiyDQvNC10L3RjNGI0LXQuSDQvNC+0YnQvdC+0YHRgtC4INGB0L7Qv9GA0L7RgtC40LLQu9C10L3QuNC1INCx0L7Qu9GM0YjQtS4g0J/RgNC4INC/0L7RgdC70LXQtNC+0LLQsNGC0LXQu9GM0L3QvtC8INGB0L7QtdC00LjQvdC10L3QuNC4INGC0L7QuiDQsiDQu9Cw0LzQv9Cw0YUg0L7QtNC40L3QsNC60L7QstGL0LksINCwINC80L7RidC90L7RgdGC0YwgUCA9IEnCslIg0LHQvtC70YzRiNC1INGDINC70LDQvNC/0Ysg0YEg0LHQvsyB0LvRjNGI0LjQvCDRgdC+0L/RgNC+0YLQuNCy0LvQtdC90LjQtdC8LiJ9LCB7ImEiOiAi0J3QtdGCLCDQvdC10LvRjNC30Y8uIiwgImUiOiAi0KHRg9C80LXRgNC60Lgg0LLQvtC30L3QuNC60LDRjtGCINC/0L7RgtC+0LzRgywg0YfRgtC+INCw0YLQvNC+0YHRhNC10YDQsCDQl9C10LzQu9C4INGA0LDRgdGB0LXQuNCy0LDQtdGCINGB0L7Qu9C90LXRh9C90YvQuSDRgdCy0LXRgiDQuCDQv9C+0YHQu9C1INC30LDRhdC+0LTQsCDQodC+0LvQvdGG0LAuINCd0LAg0JvRg9C90LUg0LDRgtC80L7RgdGE0LXRgNGLINC90LXRgiwg0YDQsNGB0YHQtdC40LLQsNGC0Ywg0YHQstC10YIg0L3QtdGH0LXQvNGDIOKAlCDQv9C+0YHQu9C1INC30LDRhdC+0LTQsCDQodC+0LvQvdGG0LAg0YHRgNCw0LfRgyDRgtC10LzQvdC10LXRgi4ifSwgeyJhIjogIm0gPSA0INC60LMiLCAiZSI6ICJJSSDQt9Cw0LrQvtC9INCd0YzRjtGC0L7QvdCwICjQvtGB0YwgeCDQv9C+INC00LLQuNC20LXQvdC40Y4pOiBGPHN1Yj7Rg9C/0YA8L3N1Yj4g4oiSIEY8c3ViPtGC0YA8L3N1Yj4gPSBtYSwg0YLQviDQtdGB0YLRjCBrzpRsIOKIkiDOvG1nID0gbWEuPGJyPm0gPSBrzpRsIC8gKGEgKyDOvGcpID0gMjUwwrcwLDA0IC8gKDAsNSArIDAsMsK3MTApID0gMTAgLyAyLDUgPSA0INC60LMuIn0sIHsiYSI6ICLOlGwgPSAwLDA0OCDQvCA9IDQsOCDRgdC8IiwgImUiOiAi0JvQuNGE0YIg0YDQsNC30LPQvtC90Y/QtdGC0YHRjyDQuNC3INC/0L7QutC+0Y86IFMgPSBhdMKyLzIsINC+0YLRgdGO0LTQsCBhID0gMlMvdMKyID0gMsK3MTIgLyAywrIgPSA2INC8L9GBwrIuPGJyPklJINC30LDQutC+0L0g0J3RjNGO0YLQvtC90LAgKNC+0YHRjCB5INCy0LLQtdGA0YUpOiBrzpRsIOKIkiBtZyA9IG1hIOKHkiDOlGwgPSBtKGcgKyBhKS9rID0gMCwzwrcoMTAgKyA2KSAvIDEwMCA9IDAsMDQ4INC8LiJ9LCB7ImEiOiAiayA9IDEyNTAg0J0v0LwiLCAiZSI6ICJGPHN1Yj7Rg9C/0YAxPC9zdWI+ICsgRjxzdWI+0YPQv9GAMjwvc3ViPiDiiJIgbWcgPSAwLiDQn9GA0YPQttC40L3RiyDQvtC00LjQvdCw0LrQvtCy0YvQtTogRjxzdWI+0YPQv9GAMTwvc3ViPiA9IEY8c3ViPtGD0L/RgDI8L3N1Yj4gPSBGLCDRgtC+0LPQtNCwIEYgKyBGIOKIkiBtZyA9IDAg4oeSIDJGID0gbWcuPGJyPkYgPSBrzpRsIOKHkiAya86UbCA9IG1nIOKHkiBrID0gbWcgLyAoMs6UbCkgPSA1wrcxMCAvICgywrcwLDAyKSA9IDEyNTAg0J0v0LwuIn0sIHsiYSI6ICJGPHN1Yj7RgtGAPC9zdWI+ID0gMTUwINC60J0iLCAiZSI6ICJ24oKAID0gOTAg0LrQvC/RhyA9IDI1INC8L9GBLCB0ID0gNjAg0YEsIG0gPSAxLDXCtzEw4oG2INC60LMuPGJyPlMgPSB24oKAdCDiiJIgYXTCsi8yIOKHkiBhID0gMih24oKAdCDiiJIgUykvdMKyID0gMsK3KDE1MDAg4oiSIDEzMjApIC8gMzYwMCA9IDAsMSDQvC/RgcKyLjxicj5JSSDQt9Cw0LrQvtC9INCd0YzRjtGC0L7QvdCwOiBGPHN1Yj7RgtGAPC9zdWI+ID0gbWEgPSAxLDXCtzEw4oG2wrcwLDEgPSAxLDXCtzEw4oG1INCdID0gMTUwINC60J0uIn1d"))));
+const PIN="1919";
+const LIMIT=300000;
+const N=TASKS.length, T0=1, STOP=N+1, A0=N+2, TOTAL=2*N+2; // 0 титул, 1..5 задания, 6 сдача, 7..11 ответы
+const $=s=>document.querySelector(s);
+let cur=0,open=false,pending=null,actx=null;
+try{open=sessionStorage.getItem("zachet-open")==="1"}catch(e){}
+const timers=TASKS.map(()=>({rem:LIMIT,run:false,last:0,seen:false,done:false}));
+const isTask=i=>i>=T0&&i<T0+N, isAns=i=>i>=A0;
+const R=46,C=2*Math.PI*R;
+const NQ=TASKS.filter(t=>t.ex).length;
+const ICON={play:'<path d="M8 5l11 7-11 7z" fill="currentColor" stroke="none"/>',pause:'<path d="M8 5v14M16 5v14"/>',reset:'<path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/>'};
+const svg=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg>`;
+const fmt=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+
+const html=i=>{
+ if(i===0)return `<div class="slide title"><p class="num">Физика</p><h1>Контрольная работа</h1>
+   <p class="hand">3 вопроса и 4 задачи · 5 минут на каждое</p>
+   <p class="meta">В вопросах — ответ и объяснение, в задачах — дано, решение, ответ. Листать — <kbd>→</kbd> <kbd>←</kbd>, таймер — <kbd>Enter</kbd>, во весь экран — <kbd>F</kbd></p></div>`;
+ if(isTask(i)){const k=i-T0,t=TASKS[k];
+  return `<div class="slide"><p class="num">${t.ex?`Вопрос ${k+1}`:`Задача ${k+1-NQ}`}</p>${t.c?`<p class="cond">${t.c}</p>`:""}<p class="ask">${t.q}${t.ex?` <em>Ответ поясните.</em>`:""}</p>${t.fig?`<div class="tfig">${ROD}</div>`:""}
+   <div class="timer" id="tm"><div class="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="${R}" fill="none" stroke-width="7"/><circle class="fg" id="arc" cx="50" cy="50" r="${R}" fill="none" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}"/></svg><b id="tt"></b></div>
+   <div class="tctl"><button class="tbtn" id="tp" aria-label="Пауза"></button><button class="tbtn" id="tr" aria-label="Сначала">${svg("reset")}</button></div></div></div>`}
+ if(i===STOP)return `<div class="slide stop"><h1>Сдавайте работы</h1><p>Отправьте решения учителю.</p><p class="sm">Подпишите фамилию, имя и класс. Дальше проверяем вместе.</p></div>`;
+ const k=i-A0,t=TASKS[k],a=ANS[k];
+ return `<div class="slide ans"><p class="num">Ответ ${t.ex?`к вопросу ${k+1}`:`к задаче ${k+1-NQ}`}</p><p class="q">${t.q}</p><p class="a">${a.a}</p><p class="e">${a.e}</p></div>`;
+};
+const beep=()=>{if(!actx)return;try{[0,.35,.7].forEach(d=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;o.connect(g);g.connect(actx.destination);const t=actx.currentTime+d;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.25);o.start(t);o.stop(t+.3)})}catch(e){}};
+const audio=()=>{if(actx)return;try{actx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}};
+const tick=()=>{
+ const now=Date.now();
+ timers.forEach(t=>{if(t.run){t.rem-=now-t.last;t.last=now;if(t.rem<=0){t.rem=0;t.run=false;t.done=true;beep()}}});
+ if(isTask(cur))drawTimer();
+};
+const drawTimer=()=>{
+ const t=timers[cur-T0],el=$("#tm");if(!el)return;
+ $("#arc").style.strokeDashoffset=C*(1-t.rem/LIMIT);
+ $("#tt").innerHTML=t.done?"Время<br>вышло":fmt(t.rem);
+ el.classList.toggle("warn",t.rem<=30000);el.classList.toggle("done",t.done);
+ const p=$("#tp");const want=t.run?"pause":"play";
+ if(p.dataset.ic!==want){p.dataset.ic=want;p.innerHTML=svg(want);p.setAttribute("aria-label",t.run?"Пауза":"Старт")}
+};
+const toggle=()=>{if(!isTask(cur))return;audio();const t=timers[cur-T0];if(t.done)return;t.run=!t.run;t.last=Date.now();drawTimer()};
+const reset=()=>{if(!isTask(cur))return;const t=timers[cur-T0];t.rem=LIMIT;t.done=false;t.run=false;drawTimer()};
+setInterval(tick,200);
+
+const render=()=>{
+ $("#slide").innerHTML=html(cur);
+ if(isTask(cur)){const t=timers[cur-T0];if(!t.seen){t.seen=true;t.run=true;t.last=Date.now()}drawTimer()}
+ $("#cnt").textContent=`${cur+1} / ${TOTAL}`;
+ $("#prog").style.width=((cur+1)/TOTAL*100)+"%";
+ $("#prev").disabled=cur===0;$("#next").disabled=cur===TOTAL-1;
+ const h="#slide-"+(cur+1);if(location.hash!==h)history.replaceState(null,"",h);
+};
+const ask=i=>{pending=i;$("#dlg").classList.add("show");$("#pin").value="";$("#pinErr").textContent="";$("#pin").focus()};
+const go=i=>{audio();if(i<0||i>=TOTAL||i===cur)return;if(isAns(i)&&!open){ask(i);return}cur=i;render()};
+const fromHash=()=>{const m=location.hash.match(/^#slide-(\d+)$/);if(m){const i=+m[1]-1;if(i>=0&&i<TOTAL&&(!isAns(i)||open))cur=i}};
+fromHash();render();
+addEventListener("hashchange",()=>{const p=cur;fromHash();if(p!==cur)render()});
+$("#prev").addEventListener("click",()=>go(cur-1));
+$("#next").addEventListener("click",()=>go(cur+1));
+$("#slide").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="tp")toggle();if(b.id==="tr")reset()});
+const fs=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){}};
+$("#fs").addEventListener("click",fs);
+document.addEventListener("keydown",e=>{
+ if($("#dlg").classList.contains("show")){if(e.key==="Escape")$("#dlg").classList.remove("show");return}
+ if(e.target.closest&&e.target.closest("button")&&(e.key==="Enter"||e.key===" "))return;
+ if(e.key==="ArrowRight"||e.key==="PageDown"||e.key===" "){e.preventDefault();go(cur+1)}
+ else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();go(cur-1)}
+ else if(e.key==="Enter"||e.key==="p"||e.key==="з"){e.preventDefault();toggle()}
+ else if(e.key==="r"||e.key==="к")reset();
+ else if(e.key==="f"||e.key==="а")fs();
+});
+let sx=null;
+addEventListener("touchstart",e=>{sx=e.touches[0].clientX;wake()},{passive:true});
+addEventListener("touchend",e=>{if(sx===null||$("#dlg").classList.contains("show"))return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)go(cur+(dx<0?1:-1));sx=null},{passive:true});
+let ht;const ctl=$("#ctl");
+const wake=()=>{ctl.classList.remove("hide");clearTimeout(ht);ht=setTimeout(()=>{if(!ctl.matches(":hover")&&!ctl.contains(document.activeElement))ctl.classList.add("hide")},2500)};
+addEventListener("pointermove",wake);wake();
+$("#cancel").addEventListener("click",()=>$("#dlg").classList.remove("show"));
+$("#pinForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ if($("#pin").value.trim()===PIN){open=true;try{sessionStorage.setItem("zachet-open","1")}catch(x){}
+  $("#dlg").classList.remove("show");cur=pending??A0;render()}
+ else $("#pinErr").textContent="Неверный код";
+});
+}
+</script>
+</body>
+</html>
