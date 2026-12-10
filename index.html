@@ -73,7 +73,7 @@ button:focus-visible{outline:3px solid #9ff0b9;outline-offset:2px}
 .empty .mid{margin-top:18px}
 .ctl2{margin-top:18px}.ctl2 .btn{flex:1;max-width:240px;min-height:56px;font-size:17px}
 /* режимы, свайп */
-.seg{display:inline-grid;grid-template-columns:repeat(3,1fr);background:rgba(0,0,0,.18);border-radius:14px;padding:4px;margin-bottom:14px;width:min(520px,100%)}
+.seg{display:inline-grid;grid-template-columns:repeat(4,auto);background:rgba(0,0,0,.18);border-radius:14px;padding:4px;margin-bottom:14px;width:min(620px,100%)}
 .seg button{font:700 16px "Golos Text",sans-serif;min-height:46px;border:0;border-radius:10px;background:transparent;color:var(--on);cursor:pointer}
 .seg button[aria-selected=true]{background:var(--on);color:var(--desk)}
 .scene{touch-action:pan-y;user-select:none;-webkit-user-select:none}
@@ -104,6 +104,34 @@ button:focus-visible{outline:3px solid #9ff0b9;outline-offset:2px}
 .oc.open .reveal{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
 .lnk2{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.4);color:var(--on);font:600 15px "Golos Text",sans-serif;min-height:44px;padding:8px 16px;border-radius:22px;cursor:pointer}
 @media(prefers-reduced-motion:no-preference){.oc.open .ansbox{animation:op .25s ease}@keyframes op{from{opacity:0;transform:translateY(-4px)}}}
+/* игра */
+.seg button{padding:0 14px;font-size:15px}
+.gbox{background:var(--card);color:var(--ink);border-radius:14px;padding:clamp(20px,4vw,36px);box-shadow:0 18px 34px -22px rgba(0,0,0,.55)}
+.gbox h2{font-size:clamp(26px,4vw,34px);margin:0 0 12px;line-height:1.1}
+.gbox h3{font-size:18px;margin:18px 0 8px}
+.rules{margin:0 0 16px;padding-left:20px;line-height:1.5}.rules li{margin-bottom:6px}
+.best{margin:0 0 18px;color:var(--muted)}.best b{color:var(--ink)}
+.gbox .btn.prim,.gexp .btn.prim{background:var(--blue);color:#fff}
+.btn.big{min-height:56px;font-size:18px;padding:12px 32px}
+.gbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px;font-weight:600}
+.gbar em{font-style:normal;font-size:13px;padding:2px 8px;border-radius:10px;margin-left:6px;vertical-align:2px}
+.gbar .rep{background:rgba(255,255,255,.18)}.gbar .str{background:#f4ff6b;color:#3a3d00}
+.hearts{font-size:24px;letter-spacing:2px;line-height:1}.ht{color:#ff6b72}.ht.off{opacity:.45;color:var(--on)}
+.gq .q{margin-bottom:14px}
+.opts{display:grid;gap:10px;margin-top:6px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:12px 14px;border-radius:12px;border:2px solid var(--rule);background:var(--card);color:var(--ink);font:500 16px/1.4 "Golos Text",sans-serif;cursor:pointer}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--rule);font-size:14px}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.right{border-color:#25b863;background:color-mix(in srgb,#25b863 14%,var(--card))}.opt.right b{background:#25b863;color:#fff}
+.opt.wrong{border-color:#e5484d;background:color-mix(in srgb,#e5484d 12%,var(--card))}.opt.wrong b{background:#e5484d;color:#fff}
+.opt.dim{opacity:.55}.opt:disabled{cursor:default}
+.gexp{margin-top:16px;padding:14px 16px;border-radius:12px;border-left:5px solid #25b863;background:color-mix(in srgb,#25b863 8%,var(--card))}
+.gexp.bad{border-left-color:#e5484d;background:color-mix(in srgb,#e5484d 7%,var(--card))}
+.gexp .gv{font-weight:800;margin:0 0 6px}.gexp .btn{margin-top:4px}
+.gbox .score{font-size:clamp(52px,10vw,76px);font-weight:800;line-height:1;margin:4px 0 10px;color:var(--blue)}.gbox .score small{font-size:20px;color:var(--muted);font-weight:600}
+.mist{list-style:none;padding:0;margin:0}.mist li{padding:10px 0;border-top:1px solid var(--rule);display:grid;gap:4px}.mist li span{font-size:15px;color:var(--muted)}
+@media(prefers-reduced-motion:no-preference){.gexp{animation:op .25s ease}.opt.wrong{animation:shk .3s}@keyframes shk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}}
+@media(max-width:600px){.seg button{padding:0 6px;font-size:14px}}
 /* список */
 .list{margin-top:34px}
 .list h2{font-size:24px;margin:0 0 12px}
@@ -130,6 +158,7 @@ footer a{color:var(--on)}
     <button role="tab" data-m="learn" aria-selected="true">Учить</button>
     <button role="tab" data-m="all" aria-selected="false">Все карточки</button>
     <button role="tab" data-m="exam" aria-selected="false">Экзамен</button>
+    <button role="tab" data-m="game" aria-selected="false">Игра</button>
   </div>
   <div class="chips" id="chips"></div>
   <div id="stage"></div>
@@ -314,6 +343,7 @@ const cardHTML=(i,fl,hint)=>{const c=C[i],n=numIn(i);return `<div class="scene" 
 const YN=`<button class="btn again" id="no">← Не знаю</button><button class="btn know" id="yes">Знаю →</button>`;
 const draw=()=>{
  const st=$("#stage");
+ if(mode==="game"){drawGame();return}
  if(mode==="all"){
   const ids=pool(topic);
   const pl=n=>n%10===1&&n%100!==11?"карточка":n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?"карточки":"карточек";
@@ -390,14 +420,84 @@ const setOpen=(el,v)=>{el.classList.toggle("open",v);const b=el.querySelector(".
 $("#stage").addEventListener("click",e=>{
  const r=e.target.closest(".reveal");if(r){const el=r.closest(".oc");setOpen(el,!el.classList.contains("open"));return}
  const t=e.target.closest("#allToggle");if(t){const all=[...document.querySelectorAll(".oc")];const v=!all.every(x=>x.classList.contains("open"));all.forEach(x=>setOpen(x,v));t.textContent=v?"Скрыть все ответы":"Открыть все ответы"}});
-const setMode=m=>{mode=m;document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-selected",b.dataset.m===m));m==="learn"?startLearn():m==="all"?startAll():startExam()};
+const setMode=m=>{mode=m;document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-selected",b.dataset.m===m));m==="learn"?startLearn():m==="all"?startAll():m==="game"?startGame():startExam()};
 document.querySelector(".seg").addEventListener("click",e=>{const b=e.target.closest("button");if(b&&b.dataset.m!==mode)setMode(b.dataset.m)});
-const drawChips=()=>{const list=mode!=="exam"?TOP:[["all","Все темы"],...TOP];const cur=mode!=="exam"?topic:etopic;
+const drawChips=()=>{const list=mode==="learn"||mode==="all"?TOP:[["all","Все темы"],...TOP];const cur=mode==="exam"?etopic:mode==="game"?gtopic:topic;
  $("#chips").innerHTML=list.map(([k,n])=>`<button class="chip" data-t="${k}" aria-pressed="${k===cur}">${n}</button>`).join("")};
-$("#chips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;if(mode==="learn"){topic=c.dataset.t;startLearn()}else if(mode==="all"){topic=c.dataset.t;startAll()}else{etopic=c.dataset.t;startExam()}});
+$("#chips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;if(mode==="learn"){topic=c.dataset.t;startLearn()}else if(mode==="all"){topic=c.dataset.t;startAll()}else if(mode==="game"){gtopic=c.dataset.t;startGame()}else{etopic=c.dataset.t;startExam()}});
 document.addEventListener("keydown",e=>{if(e.target.closest("button"))return;if(!$("#card"))return;
  if(e.key===" "||e.key==="Enter"){e.preventDefault();flip()}
  else if(e.key==="ArrowRight")judge("y");else if(e.key==="ArrowLeft")judge("n")});
+/* ---------- Игра «Выбери ответ» ---------- */
+const GD={"73927": ["Груз В.", "Одинаковое: оба падают с ускорением g.", "Ни один: в первый момент оба покоятся."], "75558": ["Одинаковыми: давление в здании и на улице одно и то же.", "Разными. Больше покажет барометр на пятом этаже.", "Разными, но только если в кабинете открыто окно."], "76308": ["В стакане с медным бруском.", "Одинаково: массы брусков равны.", "Уровень не изменится: бруски лежат на дне."], "76426": ["Уровень воды повысится.", "Уровень воды не изменится.", "Сначала повысится, потом вернётся к прежнему."], "73922": ["Верхняя точка колеса.", "Центр колеса (его ось).", "Все точки движутся с одинаковой скоростью."], "73923": ["Будет, так же как из неподвижного ведра.", "Будет, и даже быстрее, чем из неподвижного ведра.", "Будет только через отверстия в дне."], "46707": ["Объём шарика увеличится.", "Объём шарика не изменится.", "Шарик лопнет."], "41427": ["Объём шарика уменьшится.", "Объём шарика не изменится.", "Шарик сразу сдуется."], "76423": ["Выше — с дубовым поленом.", "Выше — с сосновым поленом.", "Ниже — с дубовым: дубовое полено утонет."], "76429": ["Внутренняя энергия газа увеличилась.", "Не изменилась: объём газа постоянный.", "Не изменилась: газ не совершал работу."], "48647": ["Температура воды ниже температуры окружающей среды.", "Температуры одинаковы.", "Сравнить нельзя: манометр показывает только давление."], "76432": ["Температура воды выше температуры окружающей среды.", "Температуры одинаковы.", "Сравнить нельзя: манометр показывает только давление."], "111906": ["Внутренняя энергия газа уменьшилась.", "Не изменилась: объём газа постоянный.", "Не изменилась: газ не совершал работу."], "76433": ["Давление на дно уменьшилось.", "Давление на дно не изменилось.", "Давление выросло только под куском дерева."], "76430": ["Больше на кусок железа.", "Больше на кусок дерева.", "На дерево сила не действует: оно всплывает."], "41028": ["В сыром яйце тоже будет только отверстие.", "Пуля застрянет внутри, яйцо останется целым.", "Пуля отскочит от скорлупы."], "76326": ["Будет — из широкого сосуда в узкий.", "Будет — из узкого сосуда в широкий.", "Будет перетекать туда и обратно без остановки."], "35374": ["Поздней осенью.", "Одинаково: сила ветра ведь та же.", "Поздней осенью: ветки становятся хрупкими."], "76311": ["На брусок 1.", "На брусок 3.", "На все бруски одинаковая."], "76327": ["На брусок 2.", "На брусок 3.", "На все бруски одинаковая."], "67855": ["Жидкость в колбе была теплее воды.", "Температуры были одинаковыми.", "Сравнить нельзя: уровень зависит только от давления."], "67858": ["Жидкость в колбе была холоднее воды.", "Температуры были одинаковыми.", "Сравнить нельзя: уровень зависит только от давления."], "76486": ["Температура газа понижается.", "Температура газа не меняется.", "Сначала понижается, потом повышается."], "76490": ["Температура газа повысится.", "Температура газа не изменится.", "Сначала повысится, потом понизится."], "76491": ["В первом — под сухой салфеткой.", "В обоих одинаково.", "Во втором прокиснет быстрее: влага портит молоко."], "67895": ["В бутылке, завёрнутой в мокрое полотенце.", "В обеих одинаково: полотенца одинаковые.", "В мокром: вода хорошо проводит тепло к бутылке."], "67893": ["В бутылке, завёрнутой в свитер.", "В обеих одинаково.", "В свитере: шерсть греет."], "67966": ["Сохранится.", "Не сохранится: перевесит блюдце с водой.", "Сохранится, пока вода не остынет."], "67869": ["Да, оба покажут одинаковую температуру.", "Нет. Большой термометр покажет более высокую температуру.", "Оба покажут ровно 100 °C."], "76483": ["Да, одинаковое: массы ложек равны.", "Нет. Медная ложка получит больше теплоты.", "Одинаковое: обе нагреются до температуры кипятка."], "76820": ["У второго шарика (отскочившего от камня).", "У обоих одинаково.", "Внутренняя энергия шариков не изменилась."], "44526": ["Во влажном климате.", "Одинаково в любом климате.", "Во влажном: влажный воздух охлаждает кожу."], "40054": ["В ветреную погоду.", "Одинаково: температура ведь та же.", "В ветреную: ветер разгоняет холодный воздух."], "67891": ["Теплопроводностью.", "Конвекцией.", "Всеми способами одинаково."], "67890": ["Сухая.", "Одинаково: температура досок равна.", "Зависит от породы дерева."], "76471": ["Деревянную.", "Любую: ложка ни на что не влияет.", "Никакую: ложка только помешает."], "43917": ["Ничего: цепь останется разомкнутой.", "Лампа будет мигать.", "Лампа перегорит."], "69720": ["Листочки разойдутся сильнее.", "Ничего не изменится: палочка не заряжена.", "Листочки полностью опадут и слипнутся."], "69722": ["У железнодорожной цистерны.", "У обеих цистерн.", "Ни у одной: бензин не электризуется."], "69723": ["При электризации стеклянного стержня.", "В обоих случаях.", "Ни в одном: перчатки не нужны."], "69804": ["Уменьшить число витков, чтобы они не мешали друг другу.", "Вынуть гвоздь и оставить одну катушку.", "Ничего: сила притяжения не зависит от числа витков."], "44965": ["Уменьшится.", "Не изменится: напряжение то же.", "Станет равным нулю."], "69803": ["Лампа большей мощности.", "Обе одинаково.", "Ни одна: лампы не загорятся."], "46708": ["Нет: магнит не нагревает медь.", "Нет: медь не притягивается магнитом.", "Нагреется только магнит."], "69763": ["Да, можно, как на Земле.", "Да, и сумерки там даже дольше.", "Только во время полнолуния."], "69764": ["Стены дома.", "Одинаково.", "Зависит от цвета стен."], "70128": ["Нет, не видит.", "Видит, только если зеркало большое.", "Видит только своё отражение."]};
+let gtopic="all";
+const G={phase:"start",queue:[],pos:0,lives:3,score:0,streak:0,maxStreak:0,base:0,firstOk:0,mistakes:[],tries:{},opts:null,picked:null,reps:0};
+const gbestKey=()=>"game-best-"+gtopic;
+const gbest=()=>{try{return +localStorage.getItem(gbestKey())||0}catch(e){return 0}};
+const gsetBest=v=>{try{localStorage.setItem(gbestKey(),v)}catch(e){}};
+const startGame=()=>{drawChips();G.phase="start";draw()};
+const gplay=ids=>{G.queue=ids;G.base=ids.length;G.pos=0;G.lives=3;G.score=0;G.streak=0;G.maxStreak=0;G.firstOk=0;G.mistakes=[];G.tries={};G.opts=null;G.picked=null;G.reps=0;G.phase="play";draw();scrollTo(0,0)};
+const gmult=s=>s>=6?3:s>=3?2:1;
+const hearts=n=>[0,1,2].map(i=>`<span class="ht${i<n?"":" off"}">${i<n?"♥":"♡"}</span>`).join("");
+const drawGame=()=>{
+ const st=$("#stage");
+ if(G.phase==="start"){
+  const n=pool(gtopic).length;
+  st.innerHTML=`<div class="gbox"><h2>Выбери ответ</h2>
+   <ul class="rules"><li>${Math.min(10,n)} ${Math.min(10,n)<5?"вопроса":"вопросов"}${gtopic==="all"?" из всех тем":` по теме «${TN[gtopic]}»`}, у каждого 4 варианта ответа.</li>
+   <li>3 жизни: за ошибку одна сгорает.</li><li>Верный ответ — 10 очков. Серия из 3 верных подряд — ×2, из 6 — ×3.</li>
+   <li>После ответа сразу видно объяснение. Вопрос с ошибкой вернётся ещё раз.</li></ul>
+   <p class="best">Лучший результат: <b>${gbest()}</b></p>
+   <button class="btn prim big" id="gStart">Начать</button></div>`;return}
+ if(G.phase==="end"){
+  const won=G.lives>0;const old=gbest();const rec=G.score>old;if(rec)gsetBest(G.score);
+  const uniq=[...new Set(G.mistakes)];
+  st.innerHTML=`<div class="gbox"><h2>${won?"Раунд пройден!":"Жизни закончились"}</h2>
+   <div class="score">${G.score}<small> очков</small></div>
+   <p>${rec?"Новый рекорд!":`Лучший результат: <b>${Math.max(old,G.score)}</b>`} · С первого раза верно: <b>${G.firstOk} из ${G.base}</b> · Лучшая серия: <b>${G.maxStreak}</b></p>
+   ${uniq.length?`<h3>Где были ошибки</h3><ul class="mist">${uniq.map(i=>`<li><span>${C[i].q.replace(/ Ответ поясните\.?/,"").replace(/\s*\((см\. рисунок|рис\. ?\d)\)/g,"")}</span><b>${C[i].a}</b></li>`).join("")}</ul>`:`<p>Без единой ошибки — отлично!</p>`}
+   <div class="mid">${uniq.length?`<button class="btn again" id="gRedo">Повторить ошибки (${uniq.length})</button>`:""}<button class="btn prim" id="gAgain">Ещё раз</button></div></div>`;return}
+ const i=G.queue[G.pos],c=C[i];
+ if(!G.opts)G.opts=shuffle([c.a,...GD[c.id]]);
+ const rep=(G.tries[i]||0)-(G.picked!==null?1:0)>0;
+ const done=G.picked!==null;
+ const L="АБВГ";
+ st.innerHTML=`<div class="gbar"><span>Вопрос ${Math.min(G.pos+1,G.queue.length)} из ${G.queue.length}${rep?' <em class="rep">повтор</em>':""}</span>
+   <span class="hearts" aria-label="Жизни: ${G.lives}">${hearts(G.lives)}</span>
+   <span class="pts">${G.score} очк.${G.streak>=2?` <em class="str">серия ${G.streak}${gmult(G.streak)>1?` ×${gmult(G.streak)}`:""}</em>`:""}</span></div>
+  <div class="oc gq"><div class="head"><span class="no">№ ${numIn(i)}</span><span class="tag">${TN[c.t]}</span></div>
+   <p class="q">${c.q}</p>${c.f?`<div class="fig${c.wide?" wide":""}">${c.f}</div>`:""}
+   <div class="opts" role="group" aria-label="Варианты ответа">${G.opts.map((o,k)=>{
+     const cls=!done?"":o===c.a?" right":k===G.picked?" wrong":" dim";
+     return `<button class="opt${cls}" data-k="${k}" ${done?"disabled":""}><b>${L[k]}</b><span>${o}</span></button>`}).join("")}</div>
+   ${done?`<div class="gexp ${G.opts[G.picked]===c.a?"ok":"bad"}"><p class="gv">${G.opts[G.picked]===c.a?`Верно! +${G.lastPts}`:"Неверно. Правильный ответ: "+c.a}</p><p class="e">${c.e}</p>
+     <button class="btn prim" id="gNext">${G.lives<=0||G.pos>=G.queue.length-1?"Итоги":"Дальше →"}</button></div>`:""}
+  </div><div class="keys">Клавиши 1–4 — выбрать ответ, Enter — дальше</div>`;
+ if(done){const n=$("#gNext");if(n)n.focus({preventScroll:true})}
+};
+const gpick=k=>{
+ if(G.phase!=="play"||G.picked!==null)return;
+ const i=G.queue[G.pos],c=C[i];G.picked=k;
+ const ok=G.opts[k]===c.a;const first=!(G.tries[i]>0);
+ G.tries[i]=(G.tries[i]||0)+1;
+ if(ok){G.streak++;G.maxStreak=Math.max(G.maxStreak,G.streak);G.lastPts=10*gmult(G.streak);G.score+=G.lastPts;if(first)G.firstOk++}
+ else{G.streak=0;G.lives--;G.mistakes.push(i);
+  if(G.lives>0&&G.reps<10){G.reps++;const at=Math.min(G.queue.length,G.pos+3);G.queue.splice(at,0,i)}}
+ draw();
+ const ex=$(".gexp");if(ex&&ex.getBoundingClientRect().bottom>innerHeight)ex.scrollIntoView({behavior:"smooth",block:"nearest"});
+};
+const gnext=()=>{if(G.picked===null)return;
+ if(G.lives<=0||G.pos>=G.queue.length-1){G.phase="end";draw();scrollTo(0,0);return}
+ G.pos++;G.opts=null;G.picked=null;draw();
+ const top=$(".gbar");if(top&&top.getBoundingClientRect().top<0)top.scrollIntoView({block:"start"})};
+$("#stage").addEventListener("click",e=>{if(mode!=="game")return;
+ const o=e.target.closest(".opt");if(o){gpick(+o.dataset.k);return}
+ const b=e.target.closest("button");if(!b)return;
+ if(b.id==="gStart"||b.id==="gAgain")gplay(shuffle(pool(gtopic)).slice(0,10));
+ else if(b.id==="gRedo")gplay(shuffle([...new Set(G.mistakes)]));
+ else if(b.id==="gNext")gnext();});
+document.addEventListener("keydown",e=>{if(mode!=="game"||G.phase!=="play")return;if(e.target.closest&&e.target.closest("button")&&e.key==="Enter")return;
+ if(/^[1-4]$/.test(e.key))gpick(+e.key-1);else if(e.key==="Enter"&&G.picked!==null){e.preventDefault();gnext()}});
 startLearn();
 }
 </script>
