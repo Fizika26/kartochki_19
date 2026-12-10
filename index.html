@@ -105,6 +105,9 @@ button:focus-visible{outline:3px solid #9ff0b9;outline-offset:2px}
 .lnk2{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.4);color:var(--on);font:600 15px "Golos Text",sans-serif;min-height:44px;padding:8px 16px;border-radius:22px;cursor:pointer}
 @media(prefers-reduced-motion:no-preference){.oc.open .ansbox{animation:op .25s ease}@keyframes op{from{opacity:0;transform:translateY(-4px)}}}
 /* игра */
+.seg button[data-m="game"]{position:relative}
+.newb{position:absolute;top:-11px;right:-8px;font:800 11px/1 "Golos Text",sans-serif;letter-spacing:.04em;padding:4px 7px;border-radius:6px;background:#f4ff6b;color:#2b2f00;transform:rotate(8deg);box-shadow:0 2px 0 rgba(0,0,0,.25);pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.newb{animation:wig 2.6s ease-in-out infinite}@keyframes wig{0%,84%,100%{transform:rotate(8deg)}90%{transform:rotate(-4deg) scale(1.08)}96%{transform:rotate(12deg)}}}
 .seg button{padding:0 14px;font-size:15px}
 .gbox{background:var(--card);color:var(--ink);border-radius:14px;padding:clamp(20px,4vw,36px);box-shadow:0 18px 34px -22px rgba(0,0,0,.55)}
 .gbox h2{font-size:clamp(26px,4vw,34px);margin:0 0 12px;line-height:1.1}
@@ -158,7 +161,7 @@ footer a{color:var(--on)}
     <button role="tab" data-m="learn" aria-selected="true">Учить</button>
     <button role="tab" data-m="all" aria-selected="false">Все карточки</button>
     <button role="tab" data-m="exam" aria-selected="false">Экзамен</button>
-    <button role="tab" data-m="game" aria-selected="false">Игра</button>
+    <button role="tab" data-m="game" aria-selected="false">Игра<span class="newb" aria-label="новое">NEW</span></button>
   </div>
   <div class="chips" id="chips"></div>
   <div id="stage"></div>
